@@ -29,6 +29,7 @@ jobs:
           npm view typescript@7.1.2 version
           npm view vite@8.4.6 version
           npm view vitest@5.1.2 version
+          npm view n8ao@2.1.2 version
 
       - name: Generate npm lockfile
         run: npm install --package-lock-only --ignore-scripts
