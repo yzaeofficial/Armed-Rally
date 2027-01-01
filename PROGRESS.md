@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/render/Sky.ts` (commit `0d9948ea695e0c91d0d7bdb224e6630540cafdc0`).
+Last completed spec file: `src/render/Lighting.ts` (commit `ffb3d28e907437e91915b924e3ab834bcbe43d4d`).
 
 ## Files done
 - `package.json`
@@ -29,12 +29,12 @@ Last completed spec file: `src/render/Sky.ts` (commit `0d9948ea695e0c91d0d7bdb22
 - `src/render/Materials.ts`
 - `src/render/Textures.ts`
 - `src/render/Sky.ts`
-
-## Working on
 - `src/render/Lighting.ts`
 
-## Files left
+## Working on
 - `src/render/LightProbes.ts`
+
+## Files left
 - `src/render/Camera.ts`
 - `src/render/PostFx.ts`
 - `src/world/Woods.ts`
@@ -65,17 +65,18 @@ Last completed spec file: `src/render/Sky.ts` (commit `0d9948ea695e0c91d0d7bdb22
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Rapier's official `World.createVehicleController()` creates a `DynamicRayCastVehicleController`; wheel grip is applied through `setWheelFrictionSlip` and `setWheelSideFrictionStiffness`.
+- Rapier `World.createVehicleController()` creates the four-wheel `DynamicRayCastVehicleController`; its per-wheel grip setter is used.
 - Strict TypeScript; Y-up, forward +Z, left +X, right -X.
-- Combat modules remain inert typed stubs; no targeting, firing, hit resolution, or weapon-effect implementation.
-- npm package pages confirm exact pinned versions; local CLI verification and dependency installation are blocked by lack of network/DNS.
-- Package lock, tests, and build remain pending.
+- Combat modules remain inert typed stubs; no targeting, firing, hit resolution, or weapon effects.
+- High tier currently uses a single higher-resolution shadow map; true CSM and SSAO remain unimplemented.
+- Exact dependencies are published on npm; local `npm view`, lockfile generation, install, tests, and build are blocked by no DNS/network access.
 
 ## SKIPPED
-- Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
-- No tests for targeting, projectile direction/spread, hit selection, or line-of-sight.
+- Section 7 gunner, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J skipped.
+- No weapon-targeting or projectile-resolution tests.
+- P1 motion blur and true high-tier CSM/SSAO not implemented.
 
 ## STATUS
-- Repo inspected before edits; initially only `README.md` and `package.json`.
-- Local tests/build not run; no dependencies available offline.
-- `package-lock.json` not generated.
+- Repo was inspected before edits; initially only `README.md` and `package.json`.
+- Local tests/build not run; dependencies unavailable offline.
+- `package-lock.json` not generated yet.
