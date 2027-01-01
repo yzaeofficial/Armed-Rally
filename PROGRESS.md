@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/render/Textures.ts` (commit `301e730e23a541fb464d3c5b19d17e2ffb96a340`).
+Last completed spec file: `src/render/Sky.ts` (commit `0d9948ea695e0c91d0d7bdb224e6630540cafdc0`).
 
 ## Files done
 - `package.json`
@@ -28,12 +28,12 @@ Last completed spec file: `src/render/Textures.ts` (commit `301e730e23a541fb464d
 - `src/render/Renderer.ts`
 - `src/render/Materials.ts`
 - `src/render/Textures.ts`
-
-## Working on
 - `src/render/Sky.ts`
 
-## Files left
+## Working on
 - `src/render/Lighting.ts`
+
+## Files left
 - `src/render/LightProbes.ts`
 - `src/render/Camera.ts`
 - `src/render/PostFx.ts`
