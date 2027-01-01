@@ -297,3 +297,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/ui/Debug.ts`: expose rendering tier, active cascade count, and AO on/off state in the existing four-hertz debug overlay.
+
+
+## Recent updates
+- `src/main.ts`: integrate CSM and AO lifecycle with startup, material setup, rendering, quality changes, resize, context restoration, and cleanup. Automatic High-to-Low fallback now disables both CSM and AO.
