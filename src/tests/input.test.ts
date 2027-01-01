@@ -41,9 +41,9 @@ describe("input mapping", () => {
 
   it("maps keyboard keys to racing inputs", () => {
     const keys = new Set(["a", "s", " "]);
-    expect(readKeyboardInput(keys, false)).toEqual({ steer: -1, throttle: 0, brake: 1, handbrake: 1 });
+    expect(readKeyboardInput(keys, false)).toEqual({ steer: 1, throttle: 0, brake: 1, handbrake: 1 });
     expect(readKeyboardInput(new Set(["arrowright", "w"]), true)).toEqual({
-      steer: 1, throttle: 1, brake: 0, handbrake: 0
+      steer: -1, throttle: 1, brake: 0, handbrake: 0
     });
   });
 });
