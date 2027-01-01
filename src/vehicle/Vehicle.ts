@@ -66,7 +66,8 @@ export class Vehicle {
   }
 
   getSpeed(): number {
-    return this.physics.body.linvel().length();
+    const velocity = this.physics.body.linvel();
+    return Math.hypot(velocity.x, velocity.y, velocity.z);
   }
 
   getYaw(): number {
@@ -144,7 +145,7 @@ export class Vehicle {
       this.torqueScratch.x = 0;
       this.torqueScratch.y = damageEffects.yawTorque + damageEffects.fishtailTorque;
       this.torqueScratch.z = 0;
-      this.physics.body.applyTorque(this.torqueScratch, true);
+      this.physics.body.addTorque(this.torqueScratch, true);
     }
     const velocity = this.physics.body.linvel();
     const downforce = VEHICLE_TUNING.downforceCoefficient * speed * speed;
