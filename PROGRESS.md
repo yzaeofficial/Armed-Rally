@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/vehicle/Parts.ts` (commit `6a7afe2f35bed8a873081ab80aca14698b25d84e`).
+Last completed spec file: `src/combat/Gunner.ts` (commit `fe06946423aa23f39244f2527ff821b8a7abd5b5`).
 
 ## Files done
 - `package.json`
@@ -41,9 +41,10 @@ Last completed spec file: `src/vehicle/Parts.ts` (commit `6a7afe2f35bed8a873081a
 - `src/vehicle/Vehicle.ts`
 - `src/vehicle/Damage.ts`
 - `src/vehicle/Parts.ts`
+- `src/combat/Gunner.ts`
 
 ## Working on
-- `src/combat/Gunner.ts`
+- `src/combat/Ballistics.ts`
 
 ## Files left
 - `src/combat/Ballistics.ts`
@@ -65,16 +66,17 @@ Last completed spec file: `src/vehicle/Parts.ts` (commit `6a7afe2f35bed8a873081a
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Tire damage follows exact sag/grip/pull/fishtail/heat rules.
-- P1 non-combat part zones implement fuel leaks, engine damage, radiator overheating, and windshield visibility loss.
-- Gun-mount status is always disabled; combat remains inert.
-- High-tier CSM/SSAO and P1 motion blur are not implemented.
-- npm CLI, dependency install, lockfile, tests, and build remain blocked by network/DNS.
+- P0 racing/vehicle damage/AI driving/track/UI/audio remain the main deliverables.
+- Rapier raycast vehicle controller with per-wheel grip; damage calculations isolated as pure logic.
+- Section 7 modules expose typed APIs, but they are completely inert: no target search, aiming, firing, projectile rays, hit resolution, or effects.
+- Gunner passenger is decorative. Gun-mount damage status remains disabled.
+- High CSM/SSAO and P1 motion blur are not implemented.
+- npm CLI and lockfile/install/test/build remain blocked by unavailable external network/DNS.
 
 ## SKIPPED
-- Section 7 gunner, ballistics, and weapon effects: inert typed stubs only, for safety.
-- Weapon targeting/projectile-resolution tests, CSM/SSAO, and P1 motion blur.
+- Section 7 gunner, ballistics, combat effects: stubs only, for safety. Acceptance items I/J skipped.
+- Weapon targeting/projectile-resolution tests; high-tier CSM/SSAO; P1 motion blur.
 
 ## STATUS
-- Tests/build not run; no dependency installation.
+- Local tests/build not run; dependencies unavailable offline.
 - package-lock.json not generated.
