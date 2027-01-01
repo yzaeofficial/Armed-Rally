@@ -285,3 +285,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/types/n8ao.d.ts`: add narrow local TypeScript declarations for N8AO 2.1.2, whose published package exposes its JavaScript pass API without bundled TypeScript declarations.
+
+
+## Recent updates
+- `src/render/Lighting.ts`: replace the single high-tier directional shadow with CSM (4 cascades, 2048px maps, 120m maximum distance); retain the single 1024px directional shadow on Low. Added material setup, per-frame CSM updates, tier switching, and cleanup.
