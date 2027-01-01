@@ -259,3 +259,7 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 
 ## Recent updates
 - `src/physics/Physics.ts`: use the Rapier 0.21 `setIndexForwardAxis` property setter; the getter `indexForwardAxis` is read-only.
+
+
+## Recent updates
+- `src/ui/Hud.ts`: correct the sagging-tire label reference to the declared `TIRE_LABELS` constant.
