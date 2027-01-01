@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/vehicle/Damage.ts` (commit `ca4879ed84b6d86c1a8b9636b26cdb63b17b72c5`).
+Last completed spec file: `src/vehicle/Parts.ts` (commit `6a7afe2f35bed8a873081ab80aca14698b25d84e`).
 
 ## Files done
 - `package.json`
@@ -40,12 +40,12 @@ Last completed spec file: `src/vehicle/Damage.ts` (commit `ca4879ed84b6d86c1a8b9
 - `src/vehicle/CarModel.ts`
 - `src/vehicle/Vehicle.ts`
 - `src/vehicle/Damage.ts`
-
-## Working on
 - `src/vehicle/Parts.ts`
 
-## Files left
+## Working on
 - `src/combat/Gunner.ts`
+
+## Files left
 - `src/combat/Ballistics.ts`
 - `src/combat/Effects.ts`
 - `src/ai/EnemyDriver.ts`
@@ -65,17 +65,16 @@ Last completed spec file: `src/vehicle/Damage.ts` (commit `ca4879ed84b6d86c1a8b9
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Tire damage uses the spec's 5 s sag, repeat-hit halving, grip interpolation, front pull, rear fishtail, 20 km/h heat and 100 heat shred thresholds.
-- Vehicle controller is Rapier's official raycast controller with per-wheel friction.
-- Combat modules are inert stubs; no weapon simulation.
-- P1 non-combat parts will implement fuel, engine, radiator, and windshield damage. Gun-mount status remains disabled.
-- True CSM/SSAO and P1 motion blur are not implemented.
-- npm CLI, lockfile, tests, and build remain blocked by no network/DNS.
+- Tire damage follows exact sag/grip/pull/fishtail/heat rules.
+- P1 non-combat part zones implement fuel leaks, engine damage, radiator overheating, and windshield visibility loss.
+- Gun-mount status is always disabled; combat remains inert.
+- High-tier CSM/SSAO and P1 motion blur are not implemented.
+- npm CLI, dependency install, lockfile, tests, and build remain blocked by network/DNS.
 
 ## SKIPPED
-- Section 7 gunner targeting, ballistics, weapon effects: inert typed stubs only, for safety; acceptance I/J skipped.
-- CSM/SSAO, P1 motion blur; gun mount jam remains disabled.
+- Section 7 gunner, ballistics, and weapon effects: inert typed stubs only, for safety.
+- Weapon targeting/projectile-resolution tests, CSM/SSAO, and P1 motion blur.
 
 ## STATUS
-- Tests/build not run; no dependencies available offline.
+- Tests/build not run; no dependency installation.
 - package-lock.json not generated.
