@@ -205,18 +205,18 @@ export class RaceManager {
   resultsText(): string {
     return this.cars.map((car, index) => {
       const state = this.progress.get(car);
-      if (!state) return \`\${index + 1}. \${car.id}: no result\`;
-      const status = state.dnf ? "DNF" : state.finished ? "FINISHED" : \`\${state.lap}/3 laps\`;
+      if (!state) return `${index + 1}. ${car.id}: no result`;
+      const status = state.dnf ? "DNF" : state.finished ? "FINISHED" : `${state.lap}/3 laps`;
       const total = this.formatTime(state.lapTimes.reduce((sum, value) => sum + value, 0));
-      const laps = state.lapTimes.map((time, lap) => \`Lap \${lap + 1}: \${this.formatTime(time)}\`).join(" · ");
-      return \`\${index + 1}. \${car.id}: \${status} · \${total}\${laps ? \` · \${laps}\` : ""}\`;
+      const laps = state.lapTimes.map((time, lap) => `Lap ${lap + 1}: ${this.formatTime(time)}`).join(" · ");
+      return `${index + 1}. ${car.id}: ${status} · ${total}${laps ? ` · ${laps}` : ""}`;
     }).join("\n");
   }
 
   private formatTime(seconds: number): string {
     const minutes = Math.floor(seconds / 60);
     const remainder = seconds - minutes * 60;
-    return \`\${String(minutes).padStart(2, "0")}:\${remainder.toFixed(1).padStart(4, "0")}\`;
+    return `${String(minutes).padStart(2, "0")}:${remainder.toFixed(1).padStart(4, "0")}`;
   }
 
   restart(): void {
