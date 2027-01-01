@@ -293,3 +293,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/render/PostFx.ts`: add a High-only N8AO pass at 0.5m radius, 1.7 intensity, Performance sampling and half resolution; Low renders directly with no AO. Includes resize, context-rebuild, tier switching, and disposal.
+
+
+## Recent updates
+- `src/ui/Debug.ts`: expose rendering tier, active cascade count, and AO on/off state in the existing four-hertz debug overlay.
