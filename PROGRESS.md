@@ -305,3 +305,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/render/Lighting.ts`: release the directional light from the scene without calling a non-existent `Light.dispose()` API; renderer teardown owns the shadow resources.
+
+
+## Recent updates
+- `src/render/Lighting.ts`: capture the active CSM in a narrowed local reference for strict TypeScript and omit the runtime `fade` option because the installed CSM type declaration does not expose it.
