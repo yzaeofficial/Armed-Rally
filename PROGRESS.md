@@ -370,3 +370,11 @@ Status meanings: DONE = verified by CI or source inspection; PARTIAL = some impl
 - `npm run build`: PASS; the production build step completed successfully.
 - `npm view n8ao@2.1.2 version`: PASS as part of pinned npm package verification.
 - Local physical-device checks: NOT RUN.
+
+
+## Vercel deployment control
+- Production deployment: READY at https://armed-rally.vercel.app (deployment `dpl_88McmMCnJXX3LTnYYMBov1EuJMid`), built from commit `2069378ad7db96e347f6b6793b5848ff916a2e95`.
+- Vercel project: `armed-rally` (`prj_GSbhwDhoiKg4F02TMHzk3LjF3SPX`) in team `yzaeofficial`.
+- `vercel.json` sets `git.deploymentEnabled: false`. Git pushes no longer automatically trigger Vercel deployments. Future deployments must be explicitly started through Vercel (manual/API/CLI); no deployment automation was added.
+- Deployment protection: Vercel SSO protection disabled so the public game URL can be opened without team login. No password protection is enabled.
+- This is the one deployment explicitly authorized in the 2027-01-02 user request. No later deployments are authorized.
