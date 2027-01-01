@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/core/Loop.ts` (commit `2dcea1084bd7a693240c36063058beea7f04391b`).
+Last completed spec file: `src/core/Random.ts` (commit `2de20d37aa2b106a73c7229db94ac2a0c6c7030e`).
 
 ## Files done
 - `package.json`
@@ -22,12 +22,12 @@ Last completed spec file: `src/core/Loop.ts` (commit `2dcea1084bd7a693240c360630
 - `src/core/Quality.ts`
 - `src/core/Assets.ts`
 - `src/core/Loop.ts`
-
-## Working on
 - `src/core/Random.ts`
 
-## Files left
+## Working on
 - `src/physics/Physics.ts`
+
+## Files left
 - `src/physics/Tuning.ts`
 - `src/render/Renderer.ts`
 - `src/render/Materials.ts`
@@ -66,16 +66,16 @@ Last completed spec file: `src/core/Loop.ts` (commit `2dcea1084bd7a693240c360630
 
 ## Decisions
 - Strict TypeScript; Y-up, forward +Z, left +X, right -X.
-- Combat modules will be typed no-op stubs only; no targeting, firing, hit resolution, or weapon-effect implementation.
-- Focus on permitted racing, vehicle handling/damage, Woods track, opponent driving, race flow, controls, HUD, settings, rendering, and non-combat audio.
-- Exact dependency versions are confirmed published on npm. The local `npm view` CLI cannot run because this container has no network/DNS.
-- Package lock and local npm checks remain blocked by the unavailable registry connection.
+- Four-wheel raycast suspension will use Rapier queries and forces rather than relying on an unverified controller wrapper API.
+- Combat modules are typed no-op stubs only; no targeting, firing, hit resolution, or weapon-effect implementation.
+- Exact dependency versions are published on npm; the local `npm view` CLI cannot run because the container has no network/DNS.
+- Package lock and local npm checks remain blocked by unavailable registry access.
 
 ## SKIPPED
 - Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
 - No tests for targeting, projectile direction/spread, hit selection, or line-of-sight.
 
 ## STATUS
-- Repo inspected before editing; it initially contained only `README.md` and `package.json`.
+- Repository inspected before editing; it initially contained only `README.md` and `package.json`.
 - Local tests/build not run: no installed dependencies and no npm network access.
 - `package-lock.json` not generated yet.
