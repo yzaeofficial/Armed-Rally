@@ -34,6 +34,7 @@ export class SoundManager {
   private woods: LoopSynth | null = null;
   private readonly voices: OneShotVoice[] = [];
   private disposed = false;
+  private brakeSquealing = false;
   private readonly onVisibility = (): void => {
     if (document.hidden) this.pause();
     else void this.resume();
@@ -100,7 +101,8 @@ export class SoundManager {
     this.tireHiss?.update(speedKmh, sagFactor);
     this.rimScrape?.update(speedKmh, damage?.shredded ? 1 : 0);
     const squeal = input.brake > 0.7 && speedKmh > 30;
-    if (squeal) this.playOneShot("brake", Math.min(0.12, 0.08 + speedKmh / 1000));
+    if (squeal && !this.brakeSquealing) this.playOneShot("brake", Math.min(0.12, 0.08 + speedKmh / 1000));
+    this.brakeSquealing = squeal;
   }
 
   private playOneShot(kind: SynthOneShotKind, volume: number): void {
