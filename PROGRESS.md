@@ -129,6 +129,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/vehicle/Vehicle.ts`: reset supported wheel controls without relying on a non-existent controller reset method.
 
+## Recent updates
+- `src/world/Track.ts`: reuse a scratch vector in centerline and nearest-parameter queries; allow target reuse for AI.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
