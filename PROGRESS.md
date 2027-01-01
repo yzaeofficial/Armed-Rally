@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `.github/workflows/ci.yml` (commit `f3b9cba870fa924a252a46d7f9189d9be6988703`).
+Last completed spec file: `README.md` (commit `4d263a73e6235e76c6745450e1ac0e7c643086ef`).
 
 ## Files done
 - `package.json`
@@ -12,12 +12,12 @@ Last completed spec file: `.github/workflows/ci.yml` (commit `f3b9cba870fa924a25
 - `index.html`
 - `.gitignore`
 - `.github/workflows/ci.yml`
-
-## Working on
 - `README.md`
 
-## Files left
+## Working on
 - `public/audio/README.md`
+
+## Files left
 - `public/textures/README.md`
 - `public/lighting/README.md`
 - `src/main.ts`
@@ -65,17 +65,17 @@ Last completed spec file: `.github/workflows/ci.yml` (commit `f3b9cba870fa924a25
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Strict TypeScript; coordinate conventions: Y-up, forward +Z, left +X, right -X.
-- Combat modules are typed no-op stubs only: no targeting, firing, ray-hit resolution, or weapon-effect implementation.
-- Implement the permitted driving, vehicle handling and damage simulation, Woods track, AI driving, race flow, controls, HUD, settings, rendering, and non-combat audio.
-- Exact dependency versions are published on npm. The local `npm view` CLI cannot execute because the container has no DNS/network access.
-- Package lock, dependency installation, tests, and build remain pending because the container cannot reach npm.
+- Strict TypeScript; Y-up, forward +Z, left +X, right -X.
+- Combat modules will be typed no-op stubs only; no targeting, firing, hit resolution, or weapon-effect implementation.
+- Focus on permitted racing, vehicle handling/damage, Woods track, opponent driving, race flow, controls, HUD, settings, rendering, and non-combat audio.
+- Exact dependency versions are published on npm; local `npm view` cannot run because the container has no network/DNS.
+- Package lock and local npm checks remain blocked by the unavailable registry connection.
 
 ## SKIPPED
 - Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
-- No tests for targeting, projectile spread/direction, hit selection, or line-of-sight.
+- No weapon-targeting or projectile-resolution tests.
 
 ## STATUS
-- Repository inspected: `main` initially contained only `README.md` and `package.json`.
-- `npm test` / `npm run build`: not run; no network and no dependency cache.
-- `package-lock.json`: not generated.
+- Repo inspected before editing; it initially contained only `README.md` and `package.json`.
+- Local tests/build not run: no dependencies installed and no npm network access.
+- `package-lock.json` not generated yet.
