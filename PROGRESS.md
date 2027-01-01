@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/core/Input.ts` (commit `dc7878835f39d00e63dedf0f88ca630b80700f0e`).
+Last completed spec file: `src/core/Quality.ts` (commit `2536f2df814324364593a05a8438f4efbc767492`).
 
 ## Files done
 - `package.json`
@@ -19,12 +19,12 @@ Last completed spec file: `src/core/Input.ts` (commit `dc7878835f39d00e63dedf0f8
 - `src/main.ts`
 - `src/core/Settings.ts`
 - `src/core/Input.ts`
-
-## Working on
 - `src/core/Quality.ts`
 
-## Files left
+## Working on
 - `src/core/Assets.ts`
+
+## Files left
 - `src/core/Loop.ts`
 - `src/core/Random.ts`
 - `src/physics/Physics.ts`
