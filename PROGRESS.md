@@ -171,6 +171,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/audio/Sound.ts`: apply master and effects volume changes to the live audio graph.
 
+## Recent updates
+- `index.html`: add a loading overlay and race clock display.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
