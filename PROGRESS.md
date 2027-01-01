@@ -66,6 +66,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
+## Recent updates
+- `src/core/Settings.ts`: mutate settings in place so active input references see UI changes.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
