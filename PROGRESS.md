@@ -301,3 +301,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/main.ts`: integrate CSM and AO lifecycle with startup, material setup, rendering, quality changes, resize, context restoration, and cleanup. Automatic High-to-Low fallback now disables both CSM and AO.
+
+
+## Recent updates
+- `src/render/Lighting.ts`: release the directional light from the scene without calling a non-existent `Light.dispose()` API; renderer teardown owns the shadow resources.
