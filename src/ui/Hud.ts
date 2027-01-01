@@ -39,7 +39,7 @@ export class Hud {
       if (!element) continue;
       element.classList.toggle("sag", !tire.isFlat && tire.sagRemaining > 0);
       element.classList.toggle("flat", tire.isFlat);
-      const label = tire.isFlat ? `${TIRE_LABELS[index]} F` : tire.sagRemaining > 0 ? `${tireLabels[index]} S` : tireLabels[index]!;
+      const label = tire.isFlat ? `${TIRE_LABELS[index]} F` : tire.sagRemaining > 0 ? `${TIRE_LABELS[index]} S` : TIRE_LABELS[index]!;
       if (element.textContent !== label) element.textContent = label;
     }
 
