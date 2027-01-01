@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/combat/Effects.ts` (commit `b44386268ea358c6f0e216ad97d9cdeeb31f0bc0`).
+Last completed spec file: `src/ai/EnemyDriver.ts` (commit `df2a09472ba4daf8f79133b7778bc17135550d52`).
 
 ## Files done
 - `package.json`
@@ -44,13 +44,12 @@ Last completed spec file: `src/combat/Effects.ts` (commit `b44386268ea358c6f0e21
 - `src/combat/Gunner.ts`
 - `src/combat/Ballistics.ts`
 - `src/combat/Effects.ts`
+- `src/ai/EnemyDriver.ts`
 
 ## Working on
-- `src/ai/EnemyDriver.ts`
+- `src/race/Race.ts`
 
 ## Files left
-- `src/ai/EnemyDriver.ts`
-- `src/race/Race.ts`
 - `src/audio/Sound.ts`
 - `src/audio/Synth.ts`
 - `src/ui/Hud.ts`
@@ -66,17 +65,16 @@ Last completed spec file: `src/combat/Effects.ts` (commit `b44386268ea358c6f0e21
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- P0 racing/vehicle damage/AI driving/track/UI/audio remain the main deliverables.
-- Rapier raycast vehicle controller with per-wheel grip; damage calculations isolated as pure logic.
-- Section 7 modules expose typed APIs, but they are completely inert: no target search, aiming, firing, projectile rays, hit resolution, or effects.
-- Gunner passenger is decorative. Gun-mount damage status remains disabled.
-- High CSM/SSAO and P1 motion blur are not implemented.
-- npm CLI and lockfile/install/test/build remain blocked by unavailable external network/DNS.
+- Opponents use pure-pursuit steering and proportional speed control; each has a deterministic ±5 km/h speed offset.
+- Vehicle physics uses Rapier's raycast vehicle controller; tire damage remains pure logic.
+- Combat modules are inert no-op interfaces only.
+- High-tier CSM/SSAO and P1 motion blur not implemented.
+- npm CLI, lockfile, tests, and build remain blocked by network/DNS.
 
 ## SKIPPED
-- Section 7 gunner, ballistics, combat effects: stubs only, for safety. Acceptance items I/J skipped.
-- Weapon targeting/projectile-resolution tests; high-tier CSM/SSAO; P1 motion blur.
+- Section 7 gunner, ballistics, combat effects: inert stubs only, for safety.
+- Gun targeting/projectile-resolution tests; high-tier CSM/SSAO; P1 motion blur.
 
 ## STATUS
-- Local tests/build not run; dependencies unavailable offline.
+- Tests/build not run; no dependencies installed.
 - package-lock.json not generated.
