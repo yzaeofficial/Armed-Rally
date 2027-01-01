@@ -55,7 +55,8 @@ export function addLighting(
   let csm: CSM | null = null;
 
   const setupMaterials = (): void => {
-    if (!csm) return;
+    const activeCsm = csm;
+    if (!activeCsm) return;
     const configured = new Set<THREE.Material>();
     scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
@@ -65,7 +66,7 @@ export function addLighting(
           material instanceof THREE.MeshPhongMaterial ||
           material instanceof THREE.MeshLambertMaterial;
         if (isLit && !configured.has(material)) {
-          csm.setupMaterial(material);
+          activeCsm.setupMaterial(material);
           configured.add(material);
         }
       }
@@ -89,7 +90,6 @@ export function addLighting(
       cascades: HIGH_CASCADE_COUNT,
       maxFar: HIGH_SHADOW_DISTANCE,
       mode: "practical",
-      fade: true,
       shadowMapSize: HIGH_CASCADE_MAP_SIZE,
       shadowBias: -0.00025,
       lightDirection: CSM_LIGHT_DIRECTION.clone(),
