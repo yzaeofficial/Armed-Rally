@@ -2,19 +2,19 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `vitest.config.ts` (commit `bb582a3a75b5aac382d0046dc3ed98c73eee5abc`).
+Last completed spec file: `index.html` (commit `197b46bbd75411820a686613f9ef8454f85ff493`).
 
 ## Files done
 - `package.json`
 - `tsconfig.json`
 - `vite.config.ts`
 - `vitest.config.ts`
-
-## Working on
 - `index.html`
 
-## Files left
+## Working on
 - `.gitignore`
+
+## Files left
 - `.github/workflows/ci.yml`
 - `README.md`
 - `public/audio/README.md`
