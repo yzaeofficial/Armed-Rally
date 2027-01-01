@@ -56,6 +56,7 @@ export class SettingsMenu {
     input.addEventListener("change", () => {
       this.store.update(key, input.value as Settings[K]);
       if (key === "controlType") this.syncControlLayout();
+      if (key === "qualityTier") window.dispatchEvent(new CustomEvent("armedrally:quality", { detail: input.value }));
     });
     this.content.append(this.label(title, input));
   }
@@ -69,7 +70,7 @@ export class SettingsMenu {
       if (key === "leftHanded" || key === "manualThrottle" || key === "tiltInvert" ||
           key === "vibration" || key === "ammoCounter" || key === "showDebug") {
         this.store.update(key, input.checked);
-        if (key === "leftHanded") this.syncControlLayout();
+        if (key === "leftHanded" || key === "manualThrottle") this.syncControlLayout();
       }
     });
     this.content.append(this.label(title, input));
@@ -97,6 +98,7 @@ export class SettingsMenu {
       const next = Number(input.value);
       value.textContent = input.value;
       this.store.update(key, next);
+      if (key === "exposure") window.dispatchEvent(new CustomEvent("armedrally:exposure", { detail: next }));
     });
     const wrapper = this.document.createElement("span");
     wrapper.append(input, value);
@@ -127,6 +129,8 @@ export class SettingsMenu {
     const joystick = this.store.settings.controlType === "joystick";
     if (pad) pad.hidden = !joystick;
     if (buttons) buttons.hidden = joystick;
+    const throttle = this.document.getElementById("throttle");
+    if (throttle) throttle.hidden = !this.store.settings.manualThrottle;
     if (controls) controls.style.flexDirection = this.store.settings.leftHanded ? "row-reverse" : "row";
   }
 
