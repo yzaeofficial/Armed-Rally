@@ -35,6 +35,8 @@ export class SoundManager {
   private readonly voices: OneShotVoice[] = [];
   private disposed = false;
   private brakeSquealing = false;
+  private lastMasterVolume = -1;
+  private lastEffectsVolume = -1;
   private readonly onVisibility = (): void => {
     if (document.hidden) this.pause();
     else void this.resume();
@@ -92,6 +94,17 @@ export class SoundManager {
 
   updateVehicle(speedMps: number, input: InputState, _dt: number, damage?: DamageState): void {
     if (!this.context || !this.buses) return;
+    const now = this.context.currentTime;
+    if (this.lastMasterVolume !== this.settings.masterVolume) {
+      this.lastMasterVolume = this.settings.masterVolume;
+      this.master?.gain.setTargetAtTime(this.settings.masterVolume / 100, now, 0.04);
+    }
+    if (this.lastEffectsVolume !== this.settings.effectsVolume) {
+      this.lastEffectsVolume = this.settings.effectsVolume;
+      if (this.buses) {
+        for (const bus of Object.values(this.buses)) bus.gain.setTargetAtTime(this.settings.effectsVolume / 100, now, 0.04);
+      }
+    }
     const speedKmh = speedMps * 3.6;
     this.engine?.update(speedKmh, input.throttle);
     this.wind?.update(speedKmh, input.throttle);
