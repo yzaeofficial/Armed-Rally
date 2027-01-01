@@ -129,7 +129,7 @@ export class RaceManager {
       return;
     }
     if (this.countdown > -0.75) this.countdown -= step;
-    if (!this.finished) this.raceTime += step;
+    this.raceTime += step;
     for (const car of this.cars) {
       const state = this.progress.get(car);
       if (!state || state.finished || state.dnf) continue;
