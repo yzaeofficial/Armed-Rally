@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/vehicle/CarModel.ts` (commit `a11fd438de6fc9068d9b3300674e730961090ec9`).
+Last completed spec file: `src/vehicle/Vehicle.ts` (commit `5438ddd086ddb4a13230d22570998a6ba9439c04`).
 
 ## Files done
 - `package.json`
@@ -38,12 +38,12 @@ Last completed spec file: `src/vehicle/CarModel.ts` (commit `a11fd438de6fc9068d9
 - `src/world/Trees.ts`
 - `src/world/Mud.ts`
 - `src/vehicle/CarModel.ts`
-
-## Working on
 - `src/vehicle/Vehicle.ts`
 
-## Files left
+## Working on
 - `src/vehicle/Damage.ts`
+
+## Files left
 - `src/vehicle/Parts.ts`
 - `src/combat/Gunner.ts`
 - `src/combat/Ballistics.ts`
@@ -65,17 +65,16 @@ Last completed spec file: `src/vehicle/CarModel.ts` (commit `a11fd438de6fc9068d9
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Rapier's four-wheel raycast vehicle controller is used; wheel grip is scaled by tire condition.
-- Vehicle meshes are generated from primitives; driver and passenger are decorative. No weapon geometry or combat behavior.
-- True CSM, SSAO, and P1 motion blur are not implemented.
-- Combat logic remains inert typed stubs only; no targeting, firing, projectile resolution, or weapon effects.
-- npm versions are published; CLI checks and lockfile creation remain blocked by unavailable DNS/network.
+- Four-wheel Rapier raycast controller handles steering, rear drive, grip, and braking.
+- Tire sag, front pull, rear fishtail, heat, and shredded-rim behavior are isolated in pure helpers.
+- Combat modules remain inert stubs only; no weapon targeting or ballistics.
+- True CSM/SSAO and P1 motion blur remain unimplemented.
+- npm CLI, lockfile creation, local install, test, and build are blocked by no external DNS/network.
 
 ## SKIPPED
-- Section 7 gunner, ballistics, and weapon effects: inert stubs only, for safety; acceptance I/J are skipped.
-- No weapon-targeting or projectile-resolution tests.
-- High tier CSM/SSAO and P1 motion blur not implemented.
+- Section 7 gunner, ballistics, and weapon effects: inert typed stubs only, for safety; acceptance I/J skipped.
+- Weapon targeting/projectile-resolution tests, CSM/SSAO, and P1 motion blur.
 
 ## STATUS
-- Local tests/build not run; dependencies unavailable offline.
-- package-lock.json not generated yet.
+- Tests/build not run; no dependency installation possible offline.
+- package-lock.json not generated.
