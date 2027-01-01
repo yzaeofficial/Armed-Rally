@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/tests/settings.test.ts` (commit `6c20fc400f75d78b4934536ebe3ad09d903671b4`).
+Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c823f4583431670d16b1739d611b25`).
 
 ## Files done
 - `package.json`
@@ -57,12 +57,13 @@ Last completed spec file: `src/tests/settings.test.ts` (commit `6c20fc400f75d78b
 - `src/tests/input.test.ts`
 - `src/tests/track.test.ts`
 - `src/tests/settings.test.ts`
+- `src/tests/lightprobes.test.ts`
 
 ## Working on
-- `src/tests/lightprobes.test.ts`
+- `package-lock.json`
 
 ## Files left
-- `src/tests/lightprobes.test.ts`
+
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
