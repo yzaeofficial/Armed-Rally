@@ -15,6 +15,19 @@ const TILT_DEAD_ZONE_DEGREES = 3;
 const TILT_FULL_SCALE_DEGREES = 25;
 const TILT_LAG_SECONDS = 0.1;
 
+
+export function readKeyboardInput(keys: ReadonlySet<string>, manualThrottle: boolean): InputState {
+  const left = keys.has("a") || keys.has("arrowleft");
+  const right = keys.has("d") || keys.has("arrowright");
+  const brake = keys.has("s") || keys.has("arrowdown") || keys.has("b");
+  return {
+    steer: Number(right) - Number(left),
+    throttle: manualThrottle ? Number(keys.has("w") || keys.has("arrowup")) : (brake ? 0 : 1),
+    brake: Number(brake),
+    handbrake: Number(keys.has(" "))
+  };
+}
+
 export function joystickSteer(raw: number): number {
   const x = Math.max(-1, Math.min(1, raw));
   const magnitude = Math.abs(x);
@@ -154,7 +167,7 @@ export class InputManager {
     );
     if (this.settings.controlType === "buttons" || left || right) this.steerTarget = target;
     this.current.steer = rampSteer(this.current.steer, this.steerTarget, dt);
-    const assistedSteer = Math.max(-1, Math.min(1, this.current.steer * (this.current.speedAssist ?? 1)));
+    const assistedSteer = Math.max(-1, Math.min(1, this.current.steer));
     this.current.steer = assistedSteer;
     this.current.brake = brake ? 1 : 0;
     this.current.handbrake = handbrake ? 1 : 0;
