@@ -281,3 +281,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `.github/workflows/ci.yml`: add `npm view n8ao@2.1.2 version` to the pinned-package verification step.
+
+
+## Recent updates
+- `src/types/n8ao.d.ts`: add narrow local TypeScript declarations for N8AO 2.1.2, whose published package exposes its JavaScript pass API without bundled TypeScript declarations.
