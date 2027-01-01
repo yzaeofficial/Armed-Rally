@@ -99,7 +99,7 @@ export function createWoods(
   scene: THREE.Scene,
   track: Track,
   random: SeededRandom,
-  tier: QualityTier
+  _tier: QualityTier
 ): WoodsResult {
   const terrain = createTerrain(track);
   const road = createRoad(track);
