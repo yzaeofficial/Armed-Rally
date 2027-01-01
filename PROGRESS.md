@@ -6,78 +6,76 @@ Last completed spec file: `tsconfig.json` (commit `77923b5fca30e817a4c398a2e5afc
 
 ## Files done
 - `package.json`
+- `tsconfig.json`
 
 ## Working on
-- `vite.config.ts` (next file in section 2)
+- `vite.config.ts`
 
 ## Files left
-1. `vite.config.ts`
-3. `vitest.config.ts`
-4. `index.html`
-5. `.gitignore`
-6. `.github/workflows/ci.yml`
-7. `README.md`
-8. `public/audio/README.md`
-9. `public/textures/README.md`
-10. `public/lighting/README.md`
-11. `src/main.ts`
-12. `src/core/Settings.ts`
-13. `src/core/Input.ts`
-14. `src/core/Quality.ts`
-15. `src/core/Assets.ts`
-16. `src/core/Loop.ts`
-17. `src/core/Random.ts`
-18. `src/physics/Physics.ts`
-19. `src/physics/Tuning.ts`
-20. `src/render/Renderer.ts`
-21. `src/render/Materials.ts`
-22. `src/render/Textures.ts`
-23. `src/render/Sky.ts`
-24. `src/render/Lighting.ts`
-25. `src/render/LightProbes.ts`
-26. `src/render/Camera.ts`
-27. `src/render/PostFx.ts`
-28. `src/world/Woods.ts`
-29. `src/world/Track.ts`
-30. `src/world/Trees.ts`
-31. `src/world/Mud.ts`
-32. `src/vehicle/CarModel.ts`
-33. `src/vehicle/Vehicle.ts`
-34. `src/vehicle/Damage.ts`
-35. `src/vehicle/Parts.ts`
-36. `src/combat/Gunner.ts`
-37. `src/combat/Ballistics.ts`
-38. `src/combat/Effects.ts`
-39. `src/ai/EnemyDriver.ts`
-40. `src/race/Race.ts`
-41. `src/audio/Sound.ts`
-42. `src/audio/Synth.ts`
-43. `src/ui/Hud.ts`
-44. `src/ui/ControlMenu.ts`
-45. `src/ui/Debug.ts`
-46. `src/ui/Overlays.ts`
-47. `src/tests/damage.test.ts`
-48. `src/tests/gunner.test.ts`
-49. `src/tests/input.test.ts`
-50. `src/tests/track.test.ts`
-51. `src/tests/settings.test.ts`
-52. `src/tests/lightprobes.test.ts`
-53. `package-lock.json` (required generated artifact; outside the spec's ordered file list)
-54. `PROGRESS.md` updates are committed after each file.
+- `vitest.config.ts`
+- `index.html`
+- `.gitignore`
+- `.github/workflows/ci.yml`
+- `README.md`
+- `public/audio/README.md`
+- `public/textures/README.md`
+- `public/lighting/README.md`
+- `src/main.ts`
+- `src/core/Settings.ts`
+- `src/core/Input.ts`
+- `src/core/Quality.ts`
+- `src/core/Assets.ts`
+- `src/core/Loop.ts`
+- `src/core/Random.ts`
+- `src/physics/Physics.ts`
+- `src/physics/Tuning.ts`
+- `src/render/Renderer.ts`
+- `src/render/Materials.ts`
+- `src/render/Textures.ts`
+- `src/render/Sky.ts`
+- `src/render/Lighting.ts`
+- `src/render/LightProbes.ts`
+- `src/render/Camera.ts`
+- `src/render/PostFx.ts`
+- `src/world/Woods.ts`
+- `src/world/Track.ts`
+- `src/world/Trees.ts`
+- `src/world/Mud.ts`
+- `src/vehicle/CarModel.ts`
+- `src/vehicle/Vehicle.ts`
+- `src/vehicle/Damage.ts`
+- `src/vehicle/Parts.ts`
+- `src/combat/Gunner.ts`
+- `src/combat/Ballistics.ts`
+- `src/combat/Effects.ts`
+- `src/ai/EnemyDriver.ts`
+- `src/race/Race.ts`
+- `src/audio/Sound.ts`
+- `src/audio/Synth.ts`
+- `src/ui/Hud.ts`
+- `src/ui/ControlMenu.ts`
+- `src/ui/Debug.ts`
+- `src/ui/Overlays.ts`
+- `src/tests/damage.test.ts`
+- `src/tests/gunner.test.ts`
+- `src/tests/input.test.ts`
+- `src/tests/track.test.ts`
+- `src/tests/settings.test.ts`
+- `src/tests/lightprobes.test.ts`
+- `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Use TypeScript strict mode, Vite, Three.js, and Rapier.
-- Keep coordinate conventions from spec: Y-up; forward +Z; left +X; right -X.
-- Combat code will be typed inert stubs only; no targeting, firing, ray-hit resolution, or weapon-effect implementation.
-- Focus implementation on driving, suspension/raycast vehicle handling, tire wear/damage response, Woods track, opponents' driving AI, race flow, controls, HUD, settings, rendering, and non-combat audio.
-- npm version pages verified the exact versions currently pinned in package.json. The local shell has no DNS/network access, so `npm view` cannot be run directly in this session.
-- Container cannot reach GitHub or npm registries. Package lock generation and local dependency install/build/test are pending until a network-enabled runner is available.
+- Strict TypeScript; coordinate conventions: Y-up, forward +Z, left +X, right -X.
+- Combat modules are typed no-op stubs only: no targeting, firing, ray-hit resolution, or weapon-effect implementation.
+- Implement the permitted driving, vehicle handling and damage simulation, Woods track, AI driving, race flow, controls, HUD, settings, rendering, and non-combat audio.
+- The seven exact dependency versions in package.json were verified on npm's public package pages; local `npm view` cannot run because the container has no DNS/network access.
+- Package lock, npm install, tests, and build remain pending because the container cannot reach npm.
 
 ## SKIPPED
-- Section 7 gunner targeting, ballistics, and weapon effects: typed no-op stubs only, for safety. Corresponding acceptance items I/J are not implemented.
-- Any tests that would exercise gun targeting, projectile direction/spread, ray-hit selection, or line-of-sight are excluded.
+- Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
+- No tests for targeting, projectile spread/direction, hit selection, or line-of-sight.
 
 ## STATUS
-- Repository inspected: `main` contained only `README.md` and `package.json`.
-- Tests/build: not run; the container cannot resolve external hosts and no dependency cache is present.
-- package-lock.json: not generated yet.
+- Repository inspected: `main` initially contained only `README.md` and `package.json`.
+- `npm test` / `npm run build`: not run; no network and no dependency cache.
+- `package-lock.json`: not generated.
