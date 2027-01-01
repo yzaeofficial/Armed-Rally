@@ -26,6 +26,10 @@
       .control-cluster { display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
       .control-button { width: 76px; height: 76px; border-radius: 50%; border: 2px solid #ffffff55; background: #151a14aa; color: white; font-weight: 800; font-size: 14px; touch-action: none; }
       .control-button:active { background: #a45d31cc; }
+      .steer-pad { width: 132px; height: 132px; border: 2px solid #ffffff55; border-radius: 50%; background: #151a14aa; position: relative; pointer-events: auto; touch-action: none; display: grid; place-items: center; }
+      .steer-pad::before { content: ""; position: absolute; width: 82px; height: 82px; border: 1px solid #ffffff35; border-radius: 50%; }
+      .steer-knob { width: 54px; height: 54px; border-radius: 50%; background: #b9a07ccc; border: 2px solid #ffffff88; pointer-events: none; }
+      .control-cluster[hidden], .steer-pad[hidden] { display: none; }
       .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #0b100dcc; padding: 22px; text-align: center; }
       .overlay[hidden] { display: none; }
       .card { width: min(460px, 92vw); border: 1px solid #ffffff44; border-radius: 16px; background: #1b211bec; padding: 22px; box-shadow: 0 15px 50px #0009; }
@@ -46,7 +50,11 @@
         <div class="hud-panel" id="race-position">3rd</div>
         <div class="right-stack"><button class="gear" id="settings-button" aria-label="Settings">⚙</button><div class="hud-panel"><div>TIRE STATUS</div><div class="tire-grid"><span id="tire-fl" class="tire">FL</span><span id="tire-fr" class="tire">FR</span><span id="tire-rl" class="tire">RL</span><span id="tire-rr" class="tire">RR</span></div><div id="vehicle-warning" class="small">READY</div></div></div>
       </div>
-      <div class="controls" id="touch-controls"><div class="control-cluster"><button id="steer-left" class="control-button">LEFT</button><button id="steer-right" class="control-button">RIGHT</button></div><div class="control-cluster"><button id="handbrake" class="control-button">E-BRAKE</button><button id="brake" class="control-button">BRAKE</button></div></div>
+      <div class="controls" id="touch-controls">
+        <div id="steer-pad" class="steer-pad" aria-label="Steering joystick"><div id="steer-knob" class="steer-knob"></div></div>
+        <div id="button-steering" class="control-cluster" hidden><button id="steer-left" class="control-button">LEFT</button><button id="steer-right" class="control-button">RIGHT</button></div>
+        <div class="control-cluster"><button id="handbrake" class="control-button">E-BRAKE</button><button id="brake" class="control-button">BRAKE</button><button id="throttle" class="control-button">GAS</button></div>
+      </div>
       <div id="debug" hidden></div>
       <div id="notice" class="notice" hidden></div>
       <section id="welcome" class="overlay"><div class="card"><h1>ARMED RALLY</h1><p>Three laps through the Woods. Keep the car on the road, manage damaged tires, and beat the clock.</p><p>Landscape orientation required. Sound starts after your first tap.</p><button id="start-button" class="action">START RACE</button></div></section>
