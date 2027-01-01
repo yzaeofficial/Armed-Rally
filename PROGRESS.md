@@ -216,6 +216,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/vehicle/Vehicle.ts`: combine duplicate Damage module imports.
 
+## Recent updates
+- `src/vehicle/Damage.ts`: snap sub-microsecond sag remainder to zero to make the five-second state boundary deterministic.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
