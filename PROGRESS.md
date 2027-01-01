@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/ui/Overlays.ts` (commit `351a8b0ac309e3171a954058fddee914a25e8a25`).
+Last completed spec file: `src/tests/damage.test.ts` (commit `ee352bcd63a711e07ac040ac07552e6a7696c7ad`).
 
 ## Files done
 - `package.json`
@@ -52,35 +52,32 @@ Last completed spec file: `src/ui/Overlays.ts` (commit `351a8b0ac309e3171a954058
 - `src/ui/ControlMenu.ts`
 - `src/ui/Debug.ts`
 - `src/ui/Overlays.ts`
-
-## Working on
-- `src/tests/damage.test.ts`
-
-## Files left
 - `src/tests/damage.test.ts`
 - `src/tests/gunner.test.ts`
 - `src/tests/input.test.ts`
+- `src/tests/damage.test.ts`
+
+## Working on
+- `src/tests/track.test.ts`
+
+## Files left
 - `src/tests/track.test.ts`
 - `src/tests/settings.test.ts`
 - `src/tests/lightprobes.test.ts`
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
-## Recent updates
-- `src/core/Input.ts` updated: keyboard mapping extracted as a pure helper; removed invalid `speedAssist` field access.
-
 ## Decisions
-- HUD presents speed, lap/time, rank and tire states; passenger status is "PASSENGER IDLE" because combat is disabled.
-- Settings are persisted defensively to localStorage and include control, quality, volume and display preferences.
-- Diagnostics update at 4 Hz and expose renderer/runtime counters.
-- Audio remains procedural and racing-focused; no weapons sound bus or recipe.
-- Combat modules are inert typed stubs only.
-- CSM/SSAO and motion blur remain unimplemented.
-- npm CLI, lockfile, tests, and build remain blocked by no network/DNS.
+- Racing systems and damage tests cover sag timing, grip, pull torque, fishtail, heat/shred, input mappings and stub-safe combat boundaries.
+- Gunner/ballistic/effect tests assert disabled state only. They do not test aiming, targeting, spread, ray intersection, or weapon effects.
+- Combat interfaces remain no-op stubs.
+- True CSM/SSAO and P1 motion blur are not implemented.
+- Exact npm versions are published; CLI, lockfile, install, test and build are blocked by DNS/network unavailable in container.
 
 ## SKIPPED
-- Section 7 combat and combat effects: stubs only, for safety.
-- CSM/SSAO, P1 motion blur; weapon tests are excluded.
+- Section 7 live combat systems and related acceptance I/J.
+- Gun targeting/projectile-resolution tests, CSM/SSAO, P1 motion blur.
+- Device behavior and performance acceptance items require phones.
 
 ## STATUS
-- Tests/build not run; dependency installation unavailable.
-- package-lock.json not generated.
+- Tests/build have not run; dependencies unavailable offline.
+- package-lock.json not generated yet.
