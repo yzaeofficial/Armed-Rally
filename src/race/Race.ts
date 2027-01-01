@@ -26,6 +26,10 @@ const COUNTDOWN_SECONDS = 3;
 const PLAYER_LAPS_TO_FINISH = 3;
 const ENEMY_DNF_DELAY_SECONDS = 20;
 
+export function didCrossCheckpoint(previousDistance: number, currentDistance: number): boolean {
+  return previousDistance < 0 && currentDistance >= 0;
+}
+
 function signedPlaneDistance(position: THREE.Vector3, checkpoint: THREE.Vector3, tangent: THREE.Vector3): number {
   return (position.x - checkpoint.x) * tangent.x +
     (position.z - checkpoint.z) * tangent.z;
@@ -131,7 +135,7 @@ export class RaceManager {
       state.lapElapsed += step;
       const checkpoint = this.track.checkpoints[state.nextCheckpoint]!;
       const currentDistance = signedPlaneDistance(car.position, checkpoint.position, checkpoint.tangent);
-      const crossedForward = state.previousSignedDistance < 0 && currentDistance >= 0;
+      const crossedForward = didCrossCheckpoint(state.previousSignedDistance, currentDistance);
       const insideWidth = sideDistance(car.position, checkpoint.position, checkpoint.tangent) <= CHECKPOINT_HALF_WIDTH;
       if (crossedForward && insideWidth) this.passCheckpoint(car, state);
       // After a checkpoint advances, establish the signed distance for the newly expected plane.
