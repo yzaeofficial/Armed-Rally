@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/physics/Tuning.ts` (commit `176154de9121405f79aa08c65f35c8e674c4e783`).
+Last completed spec file: `src/render/Renderer.ts` (commit `09bfe90319c66e8c8dda859b81114782a82eb3a0`).
 
 ## Files done
 - `package.json`
@@ -25,12 +25,12 @@ Last completed spec file: `src/physics/Tuning.ts` (commit `176154de9121405f79aa0
 - `src/core/Random.ts`
 - `src/physics/Physics.ts`
 - `src/physics/Tuning.ts`
-
-## Working on
 - `src/render/Renderer.ts`
 
-## Files left
+## Working on
 - `src/render/Materials.ts`
+
+## Files left
 - `src/render/Textures.ts`
 - `src/render/Sky.ts`
 - `src/render/Lighting.ts`
@@ -65,17 +65,17 @@ Last completed spec file: `src/physics/Tuning.ts` (commit `176154de9121405f79aa0
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Rapier's `World.createVehicleController()` is used with `DynamicRayCastVehicleController`; four wheels are added in spec order.
+- Rapier's official `World.createVehicleController()` creates a `DynamicRayCastVehicleController`; wheel grip is applied through `setWheelFrictionSlip` and `setWheelSideFrictionStiffness`.
 - Strict TypeScript; Y-up, forward +Z, left +X, right -X.
-- Combat modules are typed no-op stubs only; no targeting, firing, hit resolution, or weapon-effect implementation.
-- Exact dependency versions are published on npm; direct `npm view` command is blocked by local network/DNS unavailability.
-- Package lock and local npm checks remain blocked by unavailable registry access.
+- Combat modules remain inert typed stubs; no targeting, firing, hit resolution, or weapon-effect implementation.
+- npm package pages confirm exact pinned versions; local CLI verification and dependency installation are blocked by lack of network/DNS.
+- Package lock, tests, and build remain pending.
 
 ## SKIPPED
 - Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
-- No weapon-targeting or projectile-resolution tests.
+- No tests for targeting, projectile direction/spread, hit selection, or line-of-sight.
 
 ## STATUS
-- Repo inspected before editing; initially only `README.md` and `package.json`.
-- Local tests/build not run: dependencies unavailable without npm network access.
-- `package-lock.json` not generated yet.
+- Repo inspected before edits; initially only `README.md` and `package.json`.
+- Local tests/build not run; no dependencies available offline.
+- `package-lock.json` not generated.
