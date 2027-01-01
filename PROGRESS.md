@@ -71,6 +71,9 @@ Last completed spec file: `src/tests/input.test.ts` (commit `f2dd41a8b7c0a643546
 ## Recent updates
 - `src/race/Race.ts`: recompute the previous signed distance against the next expected checkpoint after a valid pass, avoiding stale-plane crossing state.
 
+## Recent updates
+- `src/race/Race.ts`: exported the pure forward-crossing predicate so tests can assert that reverse passes are ignored.
+
 ## Decisions
 - Racing systems and damage tests cover sag timing, grip, pull torque, fishtail, heat/shred, input mappings and stub-safe combat boundaries.
 - Gunner/ballistic/effect tests assert disabled state only. They do not test aiming, targeting, spread, ray intersection, or weapon effects.
