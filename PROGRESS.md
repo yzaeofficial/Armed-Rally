@@ -241,8 +241,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
-- Runtime integration fixes and verification are next.
-- High CSM/SSAO and P1 motion blur are not implemented.
+- High CSM/SSAO and P1 motion blur are not implemented; these remain outside the verified baseline.
 - All pinned npm package versions were verified with `npm view`; no version changes were needed.
 - The GitHub Actions runner generated and committed `package-lock.json`; `npm ci`, TypeScript type-check, `npm test`, and `npm run build` all passed.
 
