@@ -8,6 +8,7 @@ import { createPhysicsWorld, stepPhysics } from "./physics/Physics";
 import { createRenderer } from "./render/Renderer";
 import { addGoldenHourSky } from "./render/Sky";
 import { addLighting } from "./render/Lighting";
+import { PostFxController } from "./render/PostFx";
 import { ChaseCamera } from "./render/Camera";
 import { Track } from "./world/Track";
 import { createWoods } from "./world/Woods";
@@ -63,7 +64,7 @@ async function startGame(): Promise<void> {
   const track = new Track();
   const random = new SeededRandom(0x41524d59);
   addGoldenHourSky(scene);
-  addLighting(scene, tier);
+  const lighting = addLighting(scene, camera, tier);
   const woods = createWoods(scene, track, random, tier);
   if (LOADING_STEP) LOADING_STEP.textContent = "Preparing vehicle physics…";
   const world = await createPhysicsWorld({ heights: woods.heightmap, sampleCount: woods.sampleCount, size: woods.terrainSize });
@@ -88,6 +89,8 @@ async function startGame(): Promise<void> {
     }, tier);
   });
   const vehicles = [player, ...enemyVehicles];
+  lighting.setupMaterials();
+  const postFx = new PostFxController(view.renderer, scene, camera, tier);
   const physicsFleet = vehicles.map((vehicle) => vehicle.physics);
   const contactScratch = new THREE.Vector3();
   const wheelLocalX = [0.85, -0.85, 0.85, -0.85] as const;
@@ -209,6 +212,8 @@ async function startGame(): Promise<void> {
       qualityMonitor.update(lastFrameMs, dt);
       if (qualityMonitor.shouldDrop && view.tier === "high") {
         view.setTier("low");
+        lighting.setTier("low");
+        postFx.setTier("low");
         overlays.showNotice("Performance mode: switched to LOW quality.");
       }
       if (race.finished && !wasFinished) {
@@ -223,18 +228,25 @@ async function startGame(): Promise<void> {
       player.interpolate(alpha);
       for (const enemy of enemyVehicles) enemy.interpolate(alpha);
       chaseCamera.follow(player.model, 1 / 60);
-      view.renderer.render(scene, camera);
-      debug.update(view.renderer, player, controls.current, race, sound);
+      lighting.update();
+      postFx.render();
+      debug.update(view.renderer, player, controls.current, race, sound, view.tier, lighting.cascadeCount, postFx.aoEnabled);
     }
   );
-  const onResize = (): void => view.resize();
+  const onResize = (): void => {
+    view.resize();
+    postFx.resize();
+  };
   const onQuality = (event: Event): void => {
     const preference = (event as CustomEvent<"auto" | "low" | "high">).detail;
-    view.setTier(resolveQualityTier(preference));
+    const nextTier = resolveQualityTier(preference);
+    view.setTier(nextTier);
+    lighting.setTier(nextTier);
+    postFx.setTier(nextTier);
   };
   const onExposure = (event: Event): void => {
     const exposure = (event as CustomEvent<number>).detail;
-    view.renderer.toneMappingExposure = Math.max(0.7, Math.min(1.3, exposure));
+    postFx.setExposure(exposure);
   };
   const onVisibility = (): void => {
     if (document.hidden) {
@@ -252,6 +264,8 @@ async function startGame(): Promise<void> {
   };
   const onContextRestored = (): void => {
     view.rebuild();
+    lighting.rebuild();
+    postFx.rebuild();
     overlays.showNotice("Graphics restored.");
     loop.resume();
   };
@@ -305,6 +319,8 @@ async function startGame(): Promise<void> {
       loop.stop();
       controls.dispose();
       sound.dispose();
+      postFx.dispose();
+      lighting.dispose();
       settingsMenu.dispose();
       RESTART_BUTTON?.removeEventListener("click", onRestart);
       RESET_BUTTON?.removeEventListener("click", onResetButton);
