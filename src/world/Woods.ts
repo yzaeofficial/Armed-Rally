@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type { QualityTier } from "../core/Quality";
 import { SeededRandom, smoothNoise2D } from "../core/Random";
 import { Track } from "./Track";
-import { createTreeInstances } from "./Trees";
+import { createTreeInstances, type TreeTrunk } from "./Trees";
 import { createMudPatches } from "./Mud";
 
 const TERRAIN_SIZE = 260;
@@ -14,6 +14,7 @@ const ROAD_SEGMENTS = 320;
 export interface WoodsResult {
   mud: ReturnType<typeof createMudPatches>;
   treeCount: number;
+  treeTrunks: TreeTrunk[];
   road: THREE.Mesh;
   heightmap: Float32Array;
   terrainSize: number;
@@ -26,19 +27,22 @@ function terrainHeight(x: number, z: number, seed: number): number {
   return Math.max(-4, Math.min(4, waves + smoothNoise2D(x * 0.08, z * 0.08, seed) * 0.75));
 }
 
+function getGroundHeight(x: number, z: number, track: Track): number {
+  const distance = track.distanceToCenterline(new THREE.Vector3(x, 0, z));
+  const blend = THREE.MathUtils.smoothstep(distance, 6, 12);
+  return terrainHeight(x, z, 41) * blend - 0.04;
+}
+
 function createTerrain(track: Track): { mesh: THREE.Mesh; heightmap: Float32Array } {
   const positions: number[] = [];
   const indices: number[] = [];
   const heightmap = new Float32Array(TERRAIN_SAMPLES * TERRAIN_SAMPLES);
-
   // Rapier heightfields store each X column contiguously, with Z changing fastest.
   for (let z = 0; z < TERRAIN_SAMPLES; z += 1) {
     for (let x = 0; x < TERRAIN_SAMPLES; x += 1) {
       const worldX = -TERRAIN_HALF + x * 2;
       const worldZ = -TERRAIN_HALF + z * 2;
-      const distance = track.distanceToCenterline(new THREE.Vector3(worldX, 0, worldZ));
-      const blend = THREE.MathUtils.smoothstep(distance, 5, 11);
-      const y = terrainHeight(worldX, worldZ, 41) * blend - 0.04;
+      const y = getGroundHeight(worldX, worldZ, track);
       heightmap[x * TERRAIN_SAMPLES + z] = y;
       positions.push(worldX, y, worldZ);
       if (x < TERRAIN_SAMPLES - 1 && z < TERRAIN_SAMPLES - 1) {
@@ -100,12 +104,19 @@ export function createWoods(
   const terrain = createTerrain(track);
   const road = createRoad(track);
   scene.add(terrain.mesh, road);
-  const count = createTreeInstances(scene, track, random, tier === "high" ? 140 : 110);
+  const treeTrunks = createTreeInstances(
+    scene,
+    track,
+    random,
+    140,
+    (x, z) => getGroundHeight(x, z, track)
+  );
   const mud = createMudPatches(track);
   mud.addMeshes(scene);
   return {
     mud,
-    treeCount: count,
+    treeCount: treeTrunks.length,
+    treeTrunks,
     road,
     heightmap: terrain.heightmap,
     terrainSize: TERRAIN_SIZE,
