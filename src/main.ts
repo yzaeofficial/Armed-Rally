@@ -91,6 +91,7 @@ async function startGame(): Promise<void> {
   const controls = new InputManager(document, STORAGE.settings);
   const hud = new Hud(document);
   const debug = new DebugPanel(document);
+  if (STORAGE.settings.showDebug) debug.toggle();
   const settingsMenu = new SettingsMenu(document, STORAGE);
   const overlays = new OverlayManager(document);
   const chaseCamera = new ChaseCamera(camera);
@@ -103,6 +104,7 @@ async function startGame(): Promise<void> {
   let upsideDownSeconds = 0;
   let stuckSeconds = 0;
   const enemyStuckSeconds = new Float32Array(enemyVehicles.length);
+  const enemyStartPositions = enemyVehicles.map((enemy) => enemy.position.clone());
   let lastFrameMs = 16.7;
   const clearingCenter = track.getPointAt(0.5);
   const recoverPlayer = (showNotice = true): void => {
@@ -132,6 +134,18 @@ async function startGame(): Promise<void> {
       }
       stepPhysics(world, physicsFleet, dt);
       vehicles.forEach((vehicle) => vehicle.syncForRace());
+      for (let i = 0; i < enemyVehicles.length; i += 1) {
+        const enemy = enemyVehicles[i]!;
+        const outsideGrid = enemy.position.distanceToSquared(enemyStartPositions[i]!) > 25;
+        enemyStuckSeconds[i] = enemy.getSpeed() < 0.5 && enemy.lastInput.throttle > 0.5 && outsideGrid
+          ? enemyStuckSeconds[i]! + dt : 0;
+        if (enemy.position.y < -20 || enemyStuckSeconds[i]! >= 5) {
+          const spawn = race.lastPassedSpawn(enemy);
+          enemy.reset(spawn.position, spawn.yaw);
+          race.resyncVehicle(enemy);
+          enemyStuckSeconds[i] = 0;
+        }
+      }
       race.update(dt);
       const playerRotation = player.physics.body.rotation();
       const chassisUpY = 1 - 2 * (playerRotation.x * playerRotation.x + playerRotation.z * playerRotation.z);
@@ -219,7 +233,9 @@ async function startGame(): Promise<void> {
     vehicles.forEach((vehicle, index) => {
       const spawn = track.getSpawn(index);
       vehicle.reset(spawn.position, spawn.yaw);
+      race.resyncVehicle(vehicle);
     });
+    enemyStuckSeconds.fill(0);
     elapsed = 0;
     wasFinished = false;
     lastCountdownLabel = "";
@@ -235,7 +251,9 @@ async function startGame(): Promise<void> {
       vehicles.forEach((vehicle, index) => {
         const spawn = track.getSpawn(index);
         vehicle.reset(spawn.position, spawn.yaw);
+        race.resyncVehicle(vehicle);
       });
+      enemyStuckSeconds.fill(0);
       elapsed = 0;
       wasFinished = false;
       wasPlayerInMud = false;
