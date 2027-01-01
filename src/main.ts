@@ -45,6 +45,7 @@ function showFatal(message: string): void {
 async function startGame(): Promise<void> {
   if (!APP) throw new Error("Missing #app root");
   runtime?.dispose();
+  const sound = new SoundManager(STORAGE.settings);
   void sound.unlock();
   WELCOME?.setAttribute("hidden", "");
   RESULTS?.setAttribute("hidden", "");
@@ -79,7 +80,6 @@ async function startGame(): Promise<void> {
   const vehicles = [player, ...enemyVehicles];
   const drivers = enemyVehicles.map((_, index) => new EnemyDriver(track, index === 0 ? -1 : 1));
   const controls = new InputManager(document, STORAGE.settings);
-  const sound = new SoundManager(STORAGE.settings);
   const hud = new Hud(document);
   const debug = new DebugPanel(document);
   const settingsMenu = new SettingsMenu(document, STORAGE);
@@ -90,18 +90,16 @@ async function startGame(): Promise<void> {
   let elapsed = 0;
   let wasFinished = false;
   let lastCountdownLabel = "";
+  let wasPlayerInMud = false;
   let lastFrameMs = 16.7;
   const loop = new FixedStepLoop(
     (dt) => {
       elapsed += dt;
-      race.update(dt);
-      if (race.countdownLabel && race.countdownLabel !== lastCountdownLabel) {
-        overlays.showNotice(race.countdownLabel, 700);
-      }
-      lastCountdownLabel = race.countdownLabel;
       const rawInput = controls.update(dt);
       const playerInput = race.isGo ? rawInput : { ...rawInput, throttle: 0, brake: 1 };
       const playerInMud = woods.mud.contains(player.position);
+      if (playerInMud && !wasPlayerInMud) sound.playMudSplash(player.getSpeed());
+      wasPlayerInMud = playerInMud;
       player.step(dt, playerInput, elapsed, playerInMud);
       for (let i = 0; i < enemyVehicles.length; i += 1) {
         const enemy = enemyVehicles[i];
@@ -111,6 +109,12 @@ async function startGame(): Promise<void> {
         enemy.step(dt, enemyInput, elapsed, enemyMud);
       }
       stepPhysics(world, vehicles.map((vehicle) => vehicle.physics), dt);
+      vehicles.forEach((vehicle) => vehicle.syncForRace());
+      race.update(dt);
+      if (race.countdownLabel && race.countdownLabel !== lastCountdownLabel) {
+        overlays.showNotice(race.countdownLabel, 700);
+      }
+      lastCountdownLabel = race.countdownLabel;
       hud.update(player, race);
       sound.updateVehicle(player.getSpeed(), player.lastInput, dt, player.damage);
       qualityMonitor.update(lastFrameMs, dt);
@@ -190,6 +194,7 @@ async function startGame(): Promise<void> {
       });
       elapsed = 0;
       wasFinished = false;
+      wasPlayerInMud = false;
       overlays.hideResults();
     },
     dispose: () => {
