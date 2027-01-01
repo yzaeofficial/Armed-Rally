@@ -89,6 +89,9 @@ async function startGame(): Promise<void> {
   });
   const vehicles = [player, ...enemyVehicles];
   const physicsFleet = vehicles.map((vehicle) => vehicle.physics);
+  const contactScratch = new THREE.Vector3();
+  const wheelLocalX = [0.85, -0.85, 0.85, -0.85] as const;
+  const wheelLocalZ = [1.1, 1.1, -1.1, -1.1] as const;
   const drivers = enemyVehicles.map((_, index) => new EnemyDriver(track, index === 0 ? -1 : 1));
   const controls = new InputManager(document, STORAGE.settings);
   const hud = new Hud(document);
@@ -127,6 +130,7 @@ async function startGame(): Promise<void> {
       if (playerInMud && !wasPlayerInMud) sound.playMudSplash(player.getSpeed());
       wasPlayerInMud = playerInMud;
       player.step(dt, playerInput, elapsed, playerInMud);
+      if (player.damage.effects.newlyFlat.length > 0) sound.playFlatThump();
       for (let i = 0; i < enemyVehicles.length; i += 1) {
         const enemy = enemyVehicles[i];
         const enemyMud = woods.mud.contains(enemy.position);
@@ -136,6 +140,40 @@ async function startGame(): Promise<void> {
       }
       stepPhysics(world, physicsFleet, dt);
       vehicles.forEach((vehicle) => vehicle.syncForRace());
+      for (const vehicle of vehicles) {
+        const impactSpeed = vehicle.getSpeed();
+        if (impactSpeed < 5) continue;
+        const yaw = vehicle.getYaw();
+        const sinYaw = Math.sin(yaw);
+        const cosYaw = Math.cos(yaw);
+        for (const trunk of woods.treeTrunks) {
+          const dx = trunk.x - vehicle.position.x;
+          const dz = trunk.z - vehicle.position.z;
+          const impactRadius = trunk.radius + 1.35;
+          if (dx * dx + dz * dz > impactRadius * impactRadius) continue;
+          const localX = dx * cosYaw - dz * sinYaw;
+          const localZ = dx * sinYaw + dz * cosYaw;
+          const hitZ = localZ > 0.2 ? 1.15 : -1.0;
+          contactScratch.set(localX, 0.75, hitZ);
+          const part = vehicle.applyCollisionImpact(contactScratch, elapsed);
+          let nearestWheel = 0;
+          let nearestWheelDistance = Number.POSITIVE_INFINITY;
+          for (let wheelIndex = 0; wheelIndex < 4; wheelIndex += 1) {
+            const wheelDx = localX - wheelLocalX[wheelIndex]!;
+            const wheelDz = localZ - wheelLocalZ[wheelIndex]!;
+            const wheelDistance = wheelDx * wheelDx + wheelDz * wheelDz;
+            if (wheelDistance < nearestWheelDistance) {
+              nearestWheelDistance = wheelDistance;
+              nearestWheel = wheelIndex;
+            }
+          }
+          const tireHit = nearestWheelDistance < 2.25 ? vehicle.applyTireImpact(nearestWheel) : false;
+          if (part !== "none" || tireHit) {
+            sound.playCollision(Math.min(0.8, 0.2 + impactSpeed / 30));
+            break;
+          }
+        }
+      }
       for (let i = 0; i < enemyVehicles.length; i += 1) {
         const enemy = enemyVehicles[i]!;
         const outsideGrid = enemy.position.distanceToSquared(enemyStartPositions[i]!) > 25;
