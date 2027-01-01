@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `README.md` (commit `4d263a73e6235e76c6745450e1ac0e7c643086ef`).
+Last completed spec file: `public/audio/README.md` (commit `d83644b31680525f31f6b0dee349c050098840bf`).
 
 ## Files done
 - `package.json`
@@ -13,12 +13,12 @@ Last completed spec file: `README.md` (commit `4d263a73e6235e76c6745450e1ac0e7c6
 - `.gitignore`
 - `.github/workflows/ci.yml`
 - `README.md`
-
-## Working on
 - `public/audio/README.md`
 
-## Files left
+## Working on
 - `public/textures/README.md`
+
+## Files left
 - `public/lighting/README.md`
 - `src/main.ts`
 - `src/core/Settings.ts`
