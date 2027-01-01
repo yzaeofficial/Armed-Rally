@@ -21,6 +21,8 @@ function clamp(value: number, min: number, max: number): number {
 export class EnemyDriver {
   private readonly track: Track;
   private readonly speedOffsetKmh: number;
+  private readonly targetPoint = new THREE.Vector3();
+  private readonly output: InputState = { steer: 0, throttle: 0, brake: 0, handbrake: 0 };
 
   constructor(track: Track, speedOffsetSign: number) {
     this.track = track;
@@ -38,7 +40,7 @@ export class EnemyDriver {
     const forwardX = Math.sin(yaw);
     const forwardZ = Math.cos(yaw);
     const lookAheadMeters = LOOKAHEAD_BASE_METERS + LOOKAHEAD_SPEED_FACTOR * speed;
-    const target = this.track.getLookAhead(vehicle.position, lookAheadMeters);
+    const target = this.track.getLookAhead(vehicle.position, lookAheadMeters, this.targetPoint);
     const toTargetX = target.x - vehicle.position.x;
     const toTargetZ = target.z - vehicle.position.z;
     const length = Math.max(0.001, Math.hypot(toTargetX, toTargetZ));
@@ -82,11 +84,10 @@ export class EnemyDriver {
     const throttle = clamp(speedError * SPEED_ERROR_GAIN, 0, 1);
     const brake = speedError < -1.5 ? clamp(-speedError * SPEED_ERROR_GAIN, 0, 1) : 0;
     const counterSteer = frontFlat ? -0.4 * Math.sign(vehicle.damage.tires[0]!.isFlat ? 1 : -1) : 0;
-    return {
-      steer: clamp(steer + counterSteer, -1, 1),
-      throttle,
-      brake,
-      handbrake: 0
-    };
+    this.output.steer = clamp(steer + counterSteer, -1, 1);
+    this.output.throttle = throttle;
+    this.output.brake = brake;
+    this.output.handbrake = 0;
+    return this.output;
   }
 }
