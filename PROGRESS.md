@@ -192,6 +192,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/world/Woods.ts`: align terrain blend corridor with six-meter transition and return tree collision placements.
 
+## Recent updates
+- `src/main.ts`: add static collision shapes for every procedural Woods trunk.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
