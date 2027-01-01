@@ -23,6 +23,7 @@ export class Track {
   readonly curve: THREE.CatmullRomCurve3;
   readonly length: number;
   readonly checkpoints: TrackCheckpoint[];
+  private readonly queryScratch = new THREE.Vector3();
 
   constructor() {
     const points = TRACK_CONTROL_POINTS.map(([x, z]) => new THREE.Vector3(x, 0, z));
@@ -39,12 +40,12 @@ export class Track {
     });
   }
 
-  getPointAt(t: number): THREE.Vector3 {
-    return this.curve.getPointAt(((t % 1) + 1) % 1);
+  getPointAt(t: number, target?: THREE.Vector3): THREE.Vector3 {
+    return this.curve.getPointAt(((t % 1) + 1) % 1, target);
   }
 
-  getTangentAt(t: number): THREE.Vector3 {
-    return this.curve.getTangentAt(((t % 1) + 1) % 1).normalize();
+  getTangentAt(t: number, target?: THREE.Vector3): THREE.Vector3 {
+    return this.curve.getTangentAt(((t % 1) + 1) % 1, target).normalize();
   }
 
   getSpawn(slot: number): TrackSpawn {
@@ -62,7 +63,7 @@ export class Track {
   distanceToCenterline(position: THREE.Vector3): number {
     let minimum = Number.POSITIVE_INFINITY;
     for (let index = 0; index < 96; index += 1) {
-      const sample = this.getPointAt(index / 96);
+      const sample = this.curve.getPointAt(index / 96, this.queryScratch);
       const dx = sample.x - position.x;
       const dz = sample.z - position.z;
       const distance = dx * dx + dz * dz;
@@ -76,7 +77,7 @@ export class Track {
     let bestDistance = Number.POSITIVE_INFINITY;
     for (let index = 0; index < 128; index += 1) {
       const t = index / 128;
-      const point = this.getPointAt(t);
+      const point = this.curve.getPointAt(t, this.queryScratch);
       const dx = point.x - position.x;
       const dz = point.z - position.z;
       const distance = dx * dx + dz * dz;
@@ -92,9 +93,9 @@ export class Track {
     return this.getPointAt(distance / this.length);
   }
 
-  getLookAhead(position: THREE.Vector3, lookAheadMeters: number): THREE.Vector3 {
+  getLookAhead(position: THREE.Vector3, lookAheadMeters: number, target?: THREE.Vector3): THREE.Vector3 {
     const t = this.closestParameter(position);
-    return this.getPointAt(t + lookAheadMeters / this.length);
+    return this.getPointAt(t + lookAheadMeters / this.length, target);
   }
 
   isClosed(tolerance = 1): boolean {
