@@ -14,6 +14,7 @@ declare module "n8ao" {
   export class N8AOPass {
     constructor(scene: import("three").Scene, camera: import("three").Camera, width?: number, height?: number);
     readonly configuration: N8AOConfiguration;
+    readonly isPass: boolean;
     enabled: boolean;
     needsSwap: boolean;
     clear: boolean;
