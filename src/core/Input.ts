@@ -77,7 +77,7 @@ export class InputManager {
   private readonly root: Document;
   private readonly keys = new Set<string>();
   private readonly held = new Set<string>();
-  private readonly pointerRoles = new Map<number, "joystick" | "brake" | "handbrake" | "left" | "right">();
+  private readonly pointerRoles = new Map<number, "joystick" | "brake" | "handbrake" | "throttle" | "left" | "right">();
   private joystickX = 0;
   private joystickStartX = 0;
   private joystickPointer: number | null = null;
@@ -106,7 +106,7 @@ export class InputManager {
     this.keys.add(event.key.toLowerCase());
     if (event.key === "r" || event.key === "R") this.resetRequested = true;
     if (event.key === "F3") this.debugRequested = true;
-    if (event.key === "Escape") this.root.getElementById("settings")?.removeAttribute("hidden");
+    if (event.key === "Escape") window.dispatchEvent(new Event("armedrally:settings"));
   };
   private readonly onKeyUp = (event: KeyboardEvent): void => {
     this.keys.delete(event.key.toLowerCase());
@@ -119,7 +119,7 @@ export class InputManager {
     const target = event.target;
     if (target instanceof HTMLElement) {
       const id = target.id;
-      const direct = id === "brake" ? "brake" : id === "handbrake" ? "handbrake" : id === "steer-left" ? "left" : id === "steer-right" ? "right" : null;
+      const direct = id === "brake" ? "brake" : id === "handbrake" ? "handbrake" : id === "throttle" ? "throttle" : id === "steer-left" ? "left" : id === "steer-right" ? "right" : null;
       if (direct) {
         event.preventDefault();
         this.pointerRoles.set(event.pointerId, direct);
@@ -172,7 +172,7 @@ export class InputManager {
     this.current.brake = brake ? 1 : 0;
     this.current.handbrake = handbrake ? 1 : 0;
     this.current.throttle = this.settings.manualThrottle
-      ? (this.keys.has("w") || this.keys.has("arrowup") ? 1 : 0)
+      ? (this.held.has("throttle") || this.keys.has("w") || this.keys.has("arrowup") ? 1 : 0)
       : (brake ? 0 : 1);
     return this.current;
   }
