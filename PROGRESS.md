@@ -2,17 +2,16 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `package.json` (commit `8897d084e91503961297a7882a874d3ce0d72f45`).
+Last completed spec file: `tsconfig.json` (commit `77923b5fca30e817a4c398a2e5afc225849dbf1b`).
 
 ## Files done
 - `package.json`
 
 ## Working on
-- `tsconfig.json` (next file in section 2)
+- `vite.config.ts` (next file in section 2)
 
 ## Files left
-1. `tsconfig.json`
-2. `vite.config.ts`
+1. `vite.config.ts`
 3. `vitest.config.ts`
 4. `index.html`
 5. `.gitignore`
