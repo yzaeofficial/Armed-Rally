@@ -14,6 +14,7 @@ export class SettingsMenu {
   private readonly panel: HTMLElement | null;
   private gamma = 0;
   private bound = false;
+  private readonly onOpenRequested = (): void => this.open();
   private readonly onOrientation = (event: DeviceOrientationEvent): void => {
     if (typeof event.gamma === "number") this.gamma = event.gamma;
   };
@@ -54,6 +55,7 @@ export class SettingsMenu {
     input.value = String(this.store.settings[key]);
     input.addEventListener("change", () => {
       this.store.update(key, input.value as Settings[K]);
+      if (key === "controlType") this.syncControlLayout();
     });
     this.content.append(this.label(title, input));
   }
@@ -67,6 +69,7 @@ export class SettingsMenu {
       if (key === "leftHanded" || key === "manualThrottle" || key === "tiltInvert" ||
           key === "vibration" || key === "ammoCounter" || key === "showDebug") {
         this.store.update(key, input.checked);
+        if (key === "leftHanded") this.syncControlLayout();
       }
     });
     this.content.append(this.label(title, input));
@@ -117,6 +120,16 @@ export class SettingsMenu {
     this.onPause?.();
   }
 
+  private syncControlLayout(): void {
+    const pad = this.document.getElementById("steer-pad");
+    const buttons = this.document.getElementById("button-steering");
+    const controls = this.document.getElementById("touch-controls");
+    const joystick = this.store.settings.controlType === "joystick";
+    if (pad) pad.hidden = !joystick;
+    if (buttons) buttons.hidden = joystick;
+    if (controls) controls.style.flexDirection = this.store.settings.leftHanded ? "row-reverse" : "row";
+  }
+
   private close(): void {
     if (!this.panel) return;
     this.panel.hidden = true;
@@ -127,6 +140,7 @@ export class SettingsMenu {
     if (this.bound) return;
     this.bound = true;
     window.addEventListener("deviceorientation", this.onOrientation);
+    window.addEventListener("armedrally:settings", this.onOpenRequested);
     this.select("Steering", "controlType", ["joystick", "buttons", "tilt"]);
     this.checkbox("Left-handed layout", "leftHanded");
     this.checkbox("Manual throttle", "manualThrottle");
@@ -139,10 +153,15 @@ export class SettingsMenu {
     this.range("Exposure", "exposure");
     this.checkbox("Ammo counter preference (combat disabled)", "ammoCounter");
     this.checkbox("Show debug overlay", "showDebug");
+    this.syncControlLayout();
 
     this.content?.append(
       this.action("CALIBRATE TILT", () => this.store.update("tiltNeutral", this.gamma)),
       this.action("ENABLE TILT", () => {
+        if (typeof DeviceOrientationEvent === "undefined") {
+          window.dispatchEvent(new CustomEvent("armedrally:notice", { detail: "Tilt sensor is not available in this browser." }));
+          return;
+        }
         const eventType = DeviceOrientationEvent as TiltPermissionEvent;
         if (typeof eventType.requestPermission === "function") {
           void eventType.requestPermission().then((result) => {
@@ -166,5 +185,6 @@ export class SettingsMenu {
 
   dispose(): void {
     window.removeEventListener("deviceorientation", this.onOrientation);
+    window.removeEventListener("armedrally:settings", this.onOpenRequested);
   }
 }
