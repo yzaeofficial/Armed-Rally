@@ -1,6 +1,10 @@
 import type { Vehicle } from "../vehicle/Vehicle";
 import type { RaceManager } from "../race/Race";
 
+const TIRE_IDS = ["tire-fl", "tire-fr", "tire-rl", "tire-rr"] as const;
+const TIRE_LABELS = ["FL", "FR", "RL", "RR"] as const;
+const RACE_POSITIONS = ["1st", "2nd", "3rd"] as const;
+
 function setText(documentRef: Document, id: string, value: string): void {
   const element = documentRef.getElementById(id);
   if (element && element.textContent !== value) element.textContent = value;
@@ -26,17 +30,15 @@ export class Hud {
     setText(this.document, "speed", speed);
     setText(this.document, "lap", \`Lap \${lap}/3\`);
     setText(this.document, "lap-time", formatTime(progress.lapElapsed));
-    setText(this.document, "race-position", [ "1st", "2nd", "3rd" ][Math.min(2, race.getPosition(vehicle) - 1)] ?? "3rd");
+    setText(this.document, "race-position", RACE_POSITIONS[Math.min(2, race.getPosition(vehicle) - 1)] ?? "3rd");
 
-    const tireIds = ["tire-fl", "tire-fr", "tire-rl", "tire-rr"];
-    const tireLabels = ["FL", "FR", "RL", "RR"];
-    for (let index = 0; index < tireIds.length; index += 1) {
+    for (let index = 0; index < TIRE_IDS.length; index += 1) {
       const tire = vehicle.damage.tires[index]!;
-      const element = this.document.getElementById(tireIds[index]!);
+      const element = this.document.getElementById(TIRE_IDS[index]!);
       if (!element) continue;
       element.classList.toggle("sag", !tire.isFlat && tire.sagRemaining > 0);
       element.classList.toggle("flat", tire.isFlat);
-      const label = tire.isFlat ? \`\${tireLabels[index]} F\` : tire.sagRemaining > 0 ? \`\${tireLabels[index]} S\` : tireLabels[index]!;
+      const label = tire.isFlat ? \`\${TIRE_LABELS[index]} F\` : tire.sagRemaining > 0 ? \`\${tireLabels[index]} S\` : tireLabels[index]!;
       if (element.textContent !== label) element.textContent = label;
     }
 
