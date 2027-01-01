@@ -132,7 +132,6 @@ export function addLighting(
   const dispose = (): void => {
     removeCsm();
     scene.remove(sun);
-    sun.dispose();
   };
 
   if (initialTier === "high") {
