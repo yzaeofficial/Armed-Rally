@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/combat/Ballistics.ts` (commit `e16f4d97aa0adcca15f766a93bb8a4c4a7bc202e`).
+Last completed spec file: `src/combat/Effects.ts` (commit `b44386268ea358c6f0e216ad97d9cdeeb31f0bc0`).
 
 ## Files done
 - `package.json`
@@ -43,12 +43,12 @@ Last completed spec file: `src/combat/Ballistics.ts` (commit `e16f4d97aa0adcca15
 - `src/vehicle/Parts.ts`
 - `src/combat/Gunner.ts`
 - `src/combat/Ballistics.ts`
+- `src/combat/Effects.ts`
 
 ## Working on
-- `src/combat/Effects.ts`
+- `src/ai/EnemyDriver.ts`
 
 ## Files left
-- `src/combat/Effects.ts`
 - `src/ai/EnemyDriver.ts`
 - `src/race/Race.ts`
 - `src/audio/Sound.ts`
