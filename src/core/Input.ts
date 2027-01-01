@@ -21,7 +21,7 @@ export function readKeyboardInput(keys: ReadonlySet<string>, manualThrottle: boo
   const right = keys.has("d") || keys.has("arrowright");
   const brake = keys.has("s") || keys.has("arrowdown") || keys.has("b");
   return {
-    steer: Number(right) - Number(left),
+    steer: Number(left) - Number(right),
     throttle: manualThrottle ? Number(keys.has("w") || keys.has("arrowup")) : (brake ? 0 : 1),
     brake: Number(brake),
     handbrake: Number(keys.has(" "))
@@ -165,8 +165,8 @@ export class InputManager {
     const right = this.held.has("right") || this.keys.has("d") || this.keys.has("arrowright");
     const brake = this.held.has("brake") || this.keys.has("s") || this.keys.has("arrowdown") || this.keys.has("b");
     const handbrake = this.held.has("handbrake") || this.keys.has(" ");
-    let target = Number(right) - Number(left);
-    if (this.settings.controlType === "joystick") target = joystickSteer(this.joystickX);
+    let target = Number(left) - Number(right);
+    if (this.settings.controlType === "joystick") target = -joystickSteer(this.joystickX);
     if (this.settings.controlType === "tilt") target = this.tiltDelay.push(
       tiltSteer(this.gamma, this.settings.tiltNeutral, this.settings.steerSensitivity, this.settings.tiltInvert),
       this.elapsed
