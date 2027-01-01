@@ -97,12 +97,12 @@ export class SettingsStore {
   }
 
   update<K extends keyof Settings>(key: K, value: Settings[K]): void {
-    this.settings = { ...this.settings, [key]: value, schemaVersion: 1 };
+    Object.assign(this.settings, { [key]: value, schemaVersion: 1 });
     this.save();
   }
 
   replace(value: Settings): void {
-    this.settings = { ...value, schemaVersion: 1 };
+    Object.assign(this.settings, value, { schemaVersion: 1 });
     this.save();
   }
 
