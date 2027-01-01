@@ -6,15 +6,48 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
+          node-version: 22
+
+      - name: Verify pinned npm package versions
+        run: |
+          set -euo pipefail
+          npm view @dimforge/rapier3d-compat@0.21.0 version
+          npm view three@0.188.0 version
+          npm view @types/node@26.6.12 version
+          npm view @types/three@0.188.0 version
+          npm view typescript@7.1.2 version
+          npm view vite@8.4.6 version
+          npm view vitest@5.1.2 version
+
+      - name: Generate npm lockfile
+        run: npm install --package-lock-only --ignore-scripts
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Commit generated lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: generate npm package lockfile"
+            git push origin HEAD:main
+          fi
