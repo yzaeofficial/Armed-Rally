@@ -47,6 +47,7 @@ export function createVehiclePhysics(
       .setCanSleep(false)
   );
   const colliderDesc = RAPIER.ColliderDesc.cuboid(half.x, half.y, half.z)
+    .setTranslation(0, 0.42, 0)
     .setMass(VEHICLE_TUNING.mass)
     .setFriction(0.9)
     .setRestitution(0.05);
