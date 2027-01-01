@@ -5,7 +5,7 @@ import { createCarModel, type CarModelParts } from "./CarModel";
 import type { QualityTier } from "../core/Quality";
 import { createVehiclePhysics, disposeVehiclePhysics, type VehiclePhysics } from "../physics/Physics";
 import { VEHICLE_TUNING, DRIVE_FORCE, BRAKE_FORCE, MAX_SPEED_MPS, SHRED_SPEED_LIMIT_MPS } from "../physics/Tuning";
-import { createDamageState, updateDamage, getWheelGrip, type DamageState } from "./Damage";
+import { createDamageState, updateDamage, getWheelGrip, resetDamage, type DamageState } from "./Damage";
 
 export interface VehicleOptions {
   id: string;
@@ -106,7 +106,7 @@ export class Vehicle {
       speedRatio
     );
     const steerAngle = this.smoothedSteer * maxSteer;
-    const damageEffects = updateDamage(this.damage, dt, speed, elapsed);
+    const damageEffects = updateDamage(this.damage, dt, speed, elapsed, input.throttle, input.brake);
     const engineLimit = this.damage.shredded ? SHRED_SPEED_LIMIT_MPS : MAX_SPEED_MPS;
     const engineForce = Math.min(DRIVE_FORCE, Math.max(0, (engineLimit - speed) * 180)) *
       input.throttle * (inMud ? MUD_ENGINE_MULTIPLIER : 1);
@@ -133,7 +133,7 @@ export class Vehicle {
 
     // Tire damage forces are applied as chassis yaw torque, matching the specified sign convention.
     if (damageEffects.yawTorque !== 0 || damageEffects.fishtailTorque !== 0) {
-      this.physics.body.applyTorqueImpulse({ x: 0, y: damageEffects.yawTorque + damageEffects.fishtailTorque, z: 0 }, true);
+      this.physics.body.applyTorque({ x: 0, y: damageEffects.yawTorque + damageEffects.fishtailTorque, z: 0 }, true);
     }
     const velocity = this.physics.body.linvel();
     const downforce = VEHICLE_TUNING.downforceCoefficient * speed * speed;
@@ -165,9 +165,7 @@ export class Vehicle {
     }, true);
     this.physics.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     this.physics.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
-    this.damage.tires.forEach((tire) => Object.assign(tire, { health: 100, sagRemaining: 0, isFlat: false }));
-    this.damage.heat = 0;
-    this.damage.shredded = false;
+    resetDamage(this.damage);
     this.smoothedSteer = 0;
     this.physics.controller.resetSuspension();
     this.syncFromPhysics();
