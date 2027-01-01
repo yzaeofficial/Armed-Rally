@@ -5,9 +5,8 @@ import { createCarModel, type CarModelParts } from "./CarModel";
 import type { QualityTier } from "../core/Quality";
 import { createVehiclePhysics, disposeVehiclePhysics, type VehiclePhysics } from "../physics/Physics";
 import { VEHICLE_TUNING, DRIVE_FORCE, BRAKE_FORCE, MAX_SPEED_MPS, SHRED_SPEED_LIMIT_MPS } from "../physics/Tuning";
-import { createDamageState, updateDamage, getWheelGrip, resetDamage, type DamageState } from "./Damage";
+import { createDamageState, updateDamage, getWheelGrip, resetDamage, onTireHit, type DamageState } from "./Damage";
 import { createPartDamageState, updateParts, applyPartHit, resetParts, type PartDamageState, type PartUpdate, type VehiclePart } from "./Parts";
-import { onTireHit } from "./Damage";
 
 export interface VehicleOptions {
   id: string;
