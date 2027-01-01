@@ -183,6 +183,13 @@ export class RaceManager {
     state.nextCheckpoint = (passedIndex + 1) % 8;
   }
 
+  resyncVehicle(car: RaceVehicle): void {
+    const state = this.progress.get(car);
+    if (!state) return;
+    const checkpoint = this.track.checkpoints[state.nextCheckpoint]!;
+    state.previousSignedDistance = signedPlaneDistance(car.position, checkpoint.position, checkpoint.tangent);
+  }
+
   lastPassedSpawn(car: RaceVehicle): TrackSpawn {
     const state = this.progress.get(car);
     if (!state || state.lastPassedCheckpoint < 0) return this.track.getSpawn(0);
