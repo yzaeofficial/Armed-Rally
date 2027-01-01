@@ -138,6 +138,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/main.ts`: precompute the vehicle physics list outside the fixed-step loop.
 
+## Recent updates
+- `src/vehicle/Damage.ts`: reuse a per-vehicle DamageEffects record and newly-flat array rather than allocating every fixed step.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
