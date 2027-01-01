@@ -78,6 +78,7 @@ async function startGame(): Promise<void> {
     }, tier);
   });
   const vehicles = [player, ...enemyVehicles];
+  const physicsFleet = vehicles.map((vehicle) => vehicle.physics);
   const drivers = enemyVehicles.map((_, index) => new EnemyDriver(track, index === 0 ? -1 : 1));
   const controls = new InputManager(document, STORAGE.settings);
   const hud = new Hud(document);
@@ -108,7 +109,7 @@ async function startGame(): Promise<void> {
         const enemyInput = race.isGo ? desiredInput : { ...desiredInput, throttle: 0, brake: 1 };
         enemy.step(dt, enemyInput, elapsed, enemyMud);
       }
-      stepPhysics(world, vehicles.map((vehicle) => vehicle.physics), dt);
+      stepPhysics(world, physicsFleet, dt);
       vehicles.forEach((vehicle) => vehicle.syncForRace());
       race.update(dt);
       if (race.countdownLabel && race.countdownLabel !== lastCountdownLabel) {
