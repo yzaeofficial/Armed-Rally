@@ -52,8 +52,8 @@ export function tiltSteer(gamma: number, neutral: number, sensitivity: number, i
 }
 
 export class TiltDelay {
-  private readonly values = new Float32Array(16);
-  private readonly times = new Float32Array(16);
+  private readonly values = new Float64Array(16);
+  private readonly times = new Float64Array(16);
   private cursor = 0;
   private count = 0;
 
