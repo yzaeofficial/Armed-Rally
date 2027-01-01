@@ -228,6 +228,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 - CSM/SSAO and P1 motion blur.
 - Real mobile device performance, tilt permission, multi-touch and WebGL-loss tests need phones.
 
+## Recent updates
+- `.github/workflows/ci.yml`: GitHub Actions verifies every pinned version with `npm view`, generates `package-lock.json`, runs install/tests/build, and commits the lockfile after successful checks. The local container cannot reach npm registry DNS.
+
 ## STATUS
-- Tests/build not run; dependencies unavailable offline.
-- package-lock.json not generated yet.
+- Local npm CLI attempts failed with EAI_AGAIN (registry.npmjs.org DNS unavailable). GitHub Actions runner is now configured to do the required npm version checks, generate the lockfile, run npm ci/test/build, and push package-lock.json after successful checks.
+- Awaiting this workflow run; lockfile not yet present on main.
