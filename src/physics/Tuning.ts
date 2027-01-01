@@ -27,9 +27,9 @@ export const VEHICLE_TUNING = {
   steerSmoothingSeconds: 0.08,
   downforceCoefficient: 0.6,
   wheels: [
-    { x: 0.85, y: -0.1, z: 1.1, label: "FL" },
-    { x: -0.85, y: -0.1, z: 1.1, label: "FR" },
-    { x: 0.85, y: -0.1, z: -1.1, label: "RL" },
-    { x: -0.85, y: -0.1, z: -1.1, label: "RR" }
+    { x: 0.85, y: 0.72, z: 1.1, label: "FL" },
+    { x: -0.85, y: 0.72, z: 1.1, label: "FR" },
+    { x: 0.85, y: 0.72, z: -1.1, label: "RL" },
+    { x: -0.85, y: 0.72, z: -1.1, label: "RR" }
   ] as const
 } as const;
