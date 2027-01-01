@@ -143,6 +143,14 @@ async function startGame(): Promise<void> {
     }
   );
   const onResize = (): void => view.resize();
+  const onQuality = (event: Event): void => {
+    const preference = (event as CustomEvent<"auto" | "low" | "high">).detail;
+    view.setTier(resolveQualityTier(preference));
+  };
+  const onExposure = (event: Event): void => {
+    const exposure = (event as CustomEvent<number>).detail;
+    view.renderer.toneMappingExposure = Math.max(0.7, Math.min(1.3, exposure));
+  };
   const onVisibility = (): void => {
     if (document.hidden) {
       loop.pause();
@@ -165,6 +173,8 @@ async function startGame(): Promise<void> {
   view.renderer.domElement.addEventListener("webglcontextlost", onContextLost);
   view.renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
   window.addEventListener("resize", onResize);
+  window.addEventListener("armedrally:quality", onQuality);
+  window.addEventListener("armedrally:exposure", onExposure);
   document.addEventListener("visibilitychange", onVisibility);
   void sound.unlock();
   loop.start();
@@ -207,6 +217,8 @@ async function startGame(): Promise<void> {
       window.removeEventListener("armedrally:restart", onRestart);
       overlays.dispose();
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("armedrally:quality", onQuality);
+      window.removeEventListener("armedrally:exposure", onExposure);
       document.removeEventListener("visibilitychange", onVisibility);
       view.renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       view.renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
