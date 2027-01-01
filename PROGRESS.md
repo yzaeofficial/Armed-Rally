@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/core/Random.ts` (commit `2de20d37aa2b106a73c7229db94ac2a0c6c7030e`).
+Last completed spec file: `src/physics/Physics.ts` (commit `807c6b49fee73ed10c764bf20fb34fcab592ec2c`).
 
 ## Files done
 - `package.json`
@@ -23,12 +23,12 @@ Last completed spec file: `src/core/Random.ts` (commit `2de20d37aa2b106a73c7229d
 - `src/core/Assets.ts`
 - `src/core/Loop.ts`
 - `src/core/Random.ts`
-
-## Working on
 - `src/physics/Physics.ts`
 
-## Files left
+## Working on
 - `src/physics/Tuning.ts`
+
+## Files left
 - `src/render/Renderer.ts`
 - `src/render/Materials.ts`
 - `src/render/Textures.ts`
@@ -65,17 +65,17 @@ Last completed spec file: `src/core/Random.ts` (commit `2de20d37aa2b106a73c7229d
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
+- Rapier's `World.createVehicleController()` is used with `DynamicRayCastVehicleController`; four wheels are added in spec order.
 - Strict TypeScript; Y-up, forward +Z, left +X, right -X.
-- Four-wheel raycast suspension will use Rapier queries and forces rather than relying on an unverified controller wrapper API.
 - Combat modules are typed no-op stubs only; no targeting, firing, hit resolution, or weapon-effect implementation.
-- Exact dependency versions are published on npm; the local `npm view` CLI cannot run because the container has no network/DNS.
+- Exact dependency versions are published on npm; direct `npm view` command is blocked by local network/DNS unavailability.
 - Package lock and local npm checks remain blocked by unavailable registry access.
 
 ## SKIPPED
 - Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
-- No tests for targeting, projectile direction/spread, hit selection, or line-of-sight.
+- No weapon-targeting or projectile-resolution tests.
 
 ## STATUS
-- Repository inspected before editing; it initially contained only `README.md` and `package.json`.
-- Local tests/build not run: no installed dependencies and no npm network access.
+- Repo inspected before editing; initially only `README.md` and `package.json`.
+- Local tests/build not run: dependencies unavailable without npm network access.
 - `package-lock.json` not generated yet.
