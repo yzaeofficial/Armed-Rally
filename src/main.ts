@@ -1,3 +1,4 @@
+import * as THREE from "three";
 import { loadSettings } from "./core/Settings";
 import { InputManager } from "./core/Input";
 import { resolveQualityTier, QualityMonitor } from "./core/Quality";
@@ -23,6 +24,9 @@ const APP = document.getElementById("app");
 const START_BUTTON = document.getElementById("start-button");
 const WELCOME = document.getElementById("welcome");
 const RESULTS = document.getElementById("results");
+const LOADING = document.getElementById("loading");
+const LOADING_STEP = document.getElementById("loading-step");
+const RESET_BUTTON = document.getElementById("reset-button");
 const SETTINGS_BUTTON = document.getElementById("settings-button");
 const RESTART_BUTTON = document.getElementById("restart-button");
 const ROTATE_NOTICE = document.getElementById("rotate");
@@ -49,6 +53,8 @@ async function startGame(): Promise<void> {
   void sound.unlock();
   WELCOME?.setAttribute("hidden", "");
   RESULTS?.setAttribute("hidden", "");
+  if (LOADING) LOADING.hidden = false;
+  if (LOADING_STEP) LOADING_STEP.textContent = "Generating the Woods…";
   const tier = resolveQualityTier(STORAGE.settings.qualityTier);
   const view = createRenderer(APP, tier);
   const scene = view.scene;
@@ -58,7 +64,9 @@ async function startGame(): Promise<void> {
   addGoldenHourSky(scene);
   addLighting(scene, tier);
   const woods = createWoods(scene, track, random, tier);
+  if (LOADING_STEP) LOADING_STEP.textContent = "Preparing vehicle physics…";
   const world = await createPhysicsWorld({ heights: woods.heightmap, sampleCount: woods.sampleCount, size: woods.terrainSize });
+  if (LOADING_STEP) LOADING_STEP.textContent = "Building vehicles and race systems…";
   const playerSpawn = track.getSpawn(0);
   const player = new Vehicle(world, scene, {
     id: "player",
@@ -92,7 +100,20 @@ async function startGame(): Promise<void> {
   let wasFinished = false;
   let lastCountdownLabel = "";
   let wasPlayerInMud = false;
+  let upsideDownSeconds = 0;
+  let stuckSeconds = 0;
+  const enemyStuckSeconds = new Float32Array(enemyVehicles.length);
   let lastFrameMs = 16.7;
+  const clearingCenter = track.getPointAt(0.5);
+  const recoverPlayer = (showNotice = true): void => {
+    const spawn = race.lastPassedSpawn(player);
+    player.reset(spawn.position, spawn.yaw);
+    race.resyncVehicle(player);
+    upsideDownSeconds = 0;
+    stuckSeconds = 0;
+    if (showNotice) overlays.showNotice("Vehicle recovered at the last checkpoint.");
+  };
+  const onResetButton = (): void => recoverPlayer();
   const loop = new FixedStepLoop(
     (dt) => {
       elapsed += dt;
@@ -112,12 +133,25 @@ async function startGame(): Promise<void> {
       stepPhysics(world, physicsFleet, dt);
       vehicles.forEach((vehicle) => vehicle.syncForRace());
       race.update(dt);
+      const playerRotation = player.physics.body.rotation();
+      const chassisUpY = 1 - 2 * (playerRotation.x * playerRotation.x + playerRotation.z * playerRotation.z);
+      upsideDownSeconds = chassisUpY < 0 ? upsideDownSeconds + dt : 0;
+      const outsideGrid = player.position.distanceToSquared(playerSpawn.position) > 100;
+      stuckSeconds = player.getSpeed() < 0.5 && player.lastInput.throttle > 0.5 && outsideGrid
+        ? stuckSeconds + dt : 0;
+      if (player.position.y < -20 || upsideDownSeconds >= 2 || stuckSeconds >= 5) recoverPlayer();
       if (race.countdownLabel && race.countdownLabel !== lastCountdownLabel) {
         overlays.showNotice(race.countdownLabel, 700);
       }
       lastCountdownLabel = race.countdownLabel;
       hud.update(player, race);
       sound.updateVehicle(player.getSpeed(), player.lastInput, dt, player.damage);
+      const clearingDistance = player.position.distanceTo(clearingCenter);
+      const clearingBlend = 1 - THREE.MathUtils.smoothstep(clearingDistance, 15, 25);
+      if (scene.fog instanceof THREE.Fog) {
+        const clearingFar = 60 + 50 * clearingBlend;
+        scene.fog.far = Math.max(35, clearingFar - (60 - player.partStatus.visibilityFar));
+      }
       qualityMonitor.update(lastFrameMs, dt);
       if (qualityMonitor.shouldDrop && view.tier === "high") {
         view.setTier("low");
@@ -127,10 +161,7 @@ async function startGame(): Promise<void> {
         wasFinished = true;
         overlays.showResults(race.resultsText());
       }
-      if (controls.consumeReset()) {
-        const spawn = race.lastPassedSpawn(player);
-        player.reset(spawn.position, spawn.yaw);
-      }
+      if (controls.consumeReset()) recoverPlayer();
       if (controls.consumeDebugToggle()) debug.toggle();
     },
     (alpha, frameMs) => {
@@ -194,6 +225,8 @@ async function startGame(): Promise<void> {
     lastCountdownLabel = "";
   };
   RESTART_BUTTON?.addEventListener("click", onRestart);
+  RESET_BUTTON?.addEventListener("click", onResetButton);
+  if (LOADING) LOADING.hidden = true;
   window.addEventListener("armedrally:restart", onRestart);
 
   runtime = {
@@ -206,6 +239,8 @@ async function startGame(): Promise<void> {
       elapsed = 0;
       wasFinished = false;
       wasPlayerInMud = false;
+      upsideDownSeconds = 0;
+      stuckSeconds = 0;
       overlays.hideResults();
     },
     dispose: () => {
@@ -214,6 +249,7 @@ async function startGame(): Promise<void> {
       sound.dispose();
       settingsMenu.dispose();
       RESTART_BUTTON?.removeEventListener("click", onRestart);
+      RESET_BUTTON?.removeEventListener("click", onResetButton);
       window.removeEventListener("armedrally:restart", onRestart);
       overlays.dispose();
       window.removeEventListener("resize", onResize);
@@ -239,8 +275,11 @@ if (!checkWebGL2()) {
   showFatal("WebGL2 is required. Please open Armed Rally in a browser with WebGL2 enabled.");
 } else {
   START_BUTTON?.addEventListener("click", () => {
+    if (START_BUTTON instanceof HTMLButtonElement) START_BUTTON.disabled = true;
     void startGame().catch((error: unknown) => {
       const message = error instanceof Error ? error.message : "Unknown startup error";
+      if (LOADING) LOADING.hidden = true;
+      if (START_BUTTON instanceof HTMLButtonElement) START_BUTTON.disabled = false;
       showFatal(`Unable to start: ${message}`);
     });
   });
