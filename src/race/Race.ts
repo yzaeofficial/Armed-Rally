@@ -100,16 +100,20 @@ export class RaceManager {
     return player ? (this.progress.get(player)?.finished ?? false) : false;
   }
 
+  private progressScore(car: RaceVehicle): number {
+    const item = this.progress.get(car);
+    if (!item) return -1;
+    return item.lap * 8 + item.checkpointsPassed + this.fractionToNextCheckpoint(car, item);
+  }
+
   getPosition(car: RaceVehicle): number {
-    const state = this.progress.get(car);
-    if (!state) return this.cars.length;
-    const score = (candidate: RaceVehicle): number => {
-      const item = this.progress.get(candidate);
-      if (!item) return -1;
-      return item.lap * 8 + item.checkpointsPassed + this.fractionToNextCheckpoint(candidate, item);
-    };
-    const current = score(car);
-    return 1 + this.cars.filter((other) => other !== car && score(other) > current).length;
+    if (!this.progress.has(car)) return this.cars.length;
+    const current = this.progressScore(car);
+    let position = 1;
+    for (const other of this.cars) {
+      if (other !== car && this.progressScore(other) > current) position += 1;
+    }
+    return position;
   }
 
   getProgress(car: RaceVehicle): RaceCarProgress {
