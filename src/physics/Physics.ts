@@ -71,7 +71,7 @@ export function createVehiclePhysics(
   const collider = world.createCollider(colliderDesc, body);
 
   const controller = world.createVehicleController(body);
-  controller.indexForwardAxis = 2;
+  controller.setIndexForwardAxis = 2;
   controller.indexUpAxis = 1;
   const wheels = VEHICLE_TUNING.wheels;
   for (let index = 0; index < wheels.length; index += 1) {
