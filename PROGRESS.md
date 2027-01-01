@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/ai/EnemyDriver.ts` (commit `df2a09472ba4daf8f79133b7778bc17135550d52`).
+Last completed spec file: `src/race/Race.ts` (commit `a2154dfa045e0ec9dd8f522173e16fb7eb75bc2c`).
 
 ## Files done
 - `package.json`
@@ -45,12 +45,12 @@ Last completed spec file: `src/ai/EnemyDriver.ts` (commit `df2a09472ba4daf8f7913
 - `src/combat/Ballistics.ts`
 - `src/combat/Effects.ts`
 - `src/ai/EnemyDriver.ts`
-
-## Working on
 - `src/race/Race.ts`
 
-## Files left
+## Working on
 - `src/audio/Sound.ts`
+
+## Files left
 - `src/audio/Synth.ts`
 - `src/ui/Hud.ts`
 - `src/ui/ControlMenu.ts`
@@ -65,16 +65,17 @@ Last completed spec file: `src/ai/EnemyDriver.ts` (commit `df2a09472ba4daf8f7913
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Opponents use pure-pursuit steering and proportional speed control; each has a deterministic ±5 km/h speed offset.
-- Vehicle physics uses Rapier's raycast vehicle controller; tire damage remains pure logic.
-- Combat modules are inert no-op interfaces only.
-- High-tier CSM/SSAO and P1 motion blur not implemented.
-- npm CLI, lockfile, tests, and build remain blocked by network/DNS.
+- Race logic uses 8 forward-only checkpoint planes, player-only 3-lap finish and enemy 20 s DNF window.
+- Pure-pursuit AI uses same lane traffic slowdown and front-flat speed reduction.
+- Combat modules are typed no-op stubs; no target or projectile simulation.
+- P1 part damage code includes fuel, engine, radiator, and windshield; gun mount remains disabled.
+- CSM/SSAO and motion blur not implemented.
+- npm CLI/lockfile/install/test/build remain blocked by network/DNS.
 
 ## SKIPPED
-- Section 7 gunner, ballistics, combat effects: inert stubs only, for safety.
-- Gun targeting/projectile-resolution tests; high-tier CSM/SSAO; P1 motion blur.
+- Section 7 gunner, ballistics, and combat effects: no-op only, for safety; acceptance I/J skipped.
+- CSM/SSAO, P1 motion blur; no weapon tests.
 
 ## STATUS
-- Tests/build not run; no dependencies installed.
+- Tests/build not run; dependency installation unavailable.
 - package-lock.json not generated.
