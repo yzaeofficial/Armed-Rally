@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/world/Woods.ts` (commit `61c93eae5e3187cfe36723cabde801ed27a7adba`).
+Last completed spec file: `src/world/Track.ts` (commit `e240ce3277f58879d17c7d64f8bf4e5187218e93`).
 
 ## Files done
 - `package.json`
@@ -34,12 +34,12 @@ Last completed spec file: `src/world/Woods.ts` (commit `61c93eae5e3187cfe36723ca
 - `src/render/Camera.ts`
 - `src/render/PostFx.ts`
 - `src/world/Woods.ts`
-
-## Working on
 - `src/world/Track.ts`
 
-## Files left
+## Working on
 - `src/world/Trees.ts`
+
+## Files left
 - `src/world/Mud.ts`
 - `src/vehicle/CarModel.ts`
 - `src/vehicle/Vehicle.ts`
