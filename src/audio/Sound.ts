@@ -25,7 +25,6 @@ export class SoundManager {
   private readonly settings: Readonly<Settings>;
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
-  private compressor: DynamicsCompressorNode | null = null;
   private buses: Record<"engine" | "tires" | "impacts" | "ambience" | "ui", GainNode> | null = null;
   private engine: LoopSynth | null = null;
   private tireHiss: LoopSynth | null = null;
@@ -83,7 +82,6 @@ export class SoundManager {
     for (const bus of Object.values(buses)) bus.gain.value = this.settings.effectsVolume / 100;
     this.context = context;
     this.master = master;
-    this.compressor = compressor;
     this.buses = buses;
     this.engine = createEngineLoop(context, buses.engine);
     this.tireHiss = createTireHissLoop(context, buses.tires);
@@ -200,6 +198,5 @@ export class SoundManager {
     this.context = null;
     this.buses = null;
     this.master = null;
-    this.compressor = null;
   }
 }
