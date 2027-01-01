@@ -40,8 +40,9 @@ export class Vehicle {
   private currentPosition = new THREE.Vector3();
   private currentRotation = new THREE.Quaternion();
   private smoothedSteer = 0;
-  private elapsed = 0;
   private cachedSpeed = 0;
+  private readonly forceScratch = { x: 0, y: 0, z: 0 };
+  private readonly torqueScratch = { x: 0, y: 0, z: 0 };
   readonly position = new THREE.Vector3();
 
   constructor(world: RAPIER.World, scene: THREE.Scene, options: VehicleOptions, tier: QualityTier = "low") {
@@ -87,7 +88,6 @@ export class Vehicle {
   }
 
   step(dt: number, input: InputState, elapsed: number, inMud: boolean): void {
-    this.elapsed = elapsed;
     this.lastInput.steer = input.steer;
     this.lastInput.throttle = input.throttle;
     this.lastInput.brake = input.brake;
@@ -113,7 +113,7 @@ export class Vehicle {
     );
     const steerAngle = this.smoothedSteer * maxSteer;
     const damageEffects = updateDamage(this.damage, dt, speed, elapsed, input.throttle, input.brake);
-    this.partStatus = updateParts(this.parts, dt, input.throttle);
+    this.partStatus = updateParts(this.parts, dt, input.throttle, this.partStatus);
     const engineLimit = this.damage.shredded ? SHRED_SPEED_LIMIT_MPS : MAX_SPEED_MPS;
     const engineForce = Math.min(DRIVE_FORCE, Math.max(0, (engineLimit - speed) * 180)) *
       input.throttle * this.partStatus.enginePower * (inMud ? MUD_ENGINE_MULTIPLIER : 1);
@@ -140,18 +140,23 @@ export class Vehicle {
 
     // Tire damage forces are applied as chassis yaw torque, matching the specified sign convention.
     if (damageEffects.yawTorque !== 0 || damageEffects.fishtailTorque !== 0) {
-      this.physics.body.applyTorque({ x: 0, y: damageEffects.yawTorque + damageEffects.fishtailTorque, z: 0 }, true);
+      this.torqueScratch.x = 0;
+      this.torqueScratch.y = damageEffects.yawTorque + damageEffects.fishtailTorque;
+      this.torqueScratch.z = 0;
+      this.physics.body.applyTorque(this.torqueScratch, true);
     }
     const velocity = this.physics.body.linvel();
     const downforce = VEHICLE_TUNING.downforceCoefficient * speed * speed;
-    this.physics.body.addForce({ x: 0, y: -downforce, z: 0 }, true);
-    if (damageEffects.rimDrag > 0 && speed > 0.1) {
-      const direction = { x: -velocity.x / speed, y: 0, z: -velocity.z / speed };
-      this.physics.body.addForce({
-        x: direction.x * damageEffects.rimDrag,
-        y: 0,
-        z: direction.z * damageEffects.rimDrag
-      }, true);
+    this.forceScratch.x = 0;
+    this.forceScratch.y = -downforce;
+    this.forceScratch.z = 0;
+    this.physics.body.addForce(this.forceScratch, true);
+    const horizontalSpeed = Math.hypot(velocity.x, velocity.z);
+    if (damageEffects.rimDrag > 0 && horizontalSpeed > 0.1) {
+      this.forceScratch.x = -velocity.x / horizontalSpeed * damageEffects.rimDrag;
+      this.forceScratch.y = 0;
+      this.forceScratch.z = -velocity.z / horizontalSpeed * damageEffects.rimDrag;
+      this.physics.body.addForce(this.forceScratch, true);
     }
   }
 
