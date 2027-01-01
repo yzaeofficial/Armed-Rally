@@ -6,7 +6,8 @@ import type { QualityTier } from "../core/Quality";
 import { createVehiclePhysics, disposeVehiclePhysics, type VehiclePhysics } from "../physics/Physics";
 import { VEHICLE_TUNING, DRIVE_FORCE, BRAKE_FORCE, MAX_SPEED_MPS, SHRED_SPEED_LIMIT_MPS } from "../physics/Tuning";
 import { createDamageState, updateDamage, getWheelGrip, resetDamage, type DamageState } from "./Damage";
-import { createPartDamageState, updateParts, applyPartHit, resetParts, type PartDamageState, type PartUpdate } from "./Parts";
+import { createPartDamageState, updateParts, applyPartHit, resetParts, type PartDamageState, type PartUpdate, type VehiclePart } from "./Parts";
+import { onTireHit } from "./Damage";
 
 export interface VehicleOptions {
   id: string;
@@ -43,6 +44,7 @@ export class Vehicle {
   private cachedSpeed = 0;
   private readonly forceScratch = { x: 0, y: 0, z: 0 };
   private readonly torqueScratch = { x: 0, y: 0, z: 0 };
+  private collisionDamageReadyAt = 0;
   readonly position = new THREE.Vector3();
 
   constructor(world: RAPIER.World, scene: THREE.Scene, options: VehicleOptions, tier: QualityTier = "low") {
@@ -164,8 +166,18 @@ export class Vehicle {
     this.syncFromPhysics();
   }
 
-  applyPartImpact(localPoint: THREE.Vector3): void {
-    applyPartHit(this.parts, localPoint);
+  applyPartImpact(localPoint: THREE.Vector3): VehiclePart {
+    return applyPartHit(this.parts, localPoint);
+  }
+
+  applyCollisionImpact(localPoint: THREE.Vector3, elapsedSeconds: number): VehiclePart {
+    if (elapsedSeconds < this.collisionDamageReadyAt) return "none";
+    this.collisionDamageReadyAt = elapsedSeconds + 1.2;
+    return this.applyPartImpact(localPoint);
+  }
+
+  applyTireImpact(wheelIndex: number): boolean {
+    return onTireHit(this.damage, wheelIndex);
   }
 
   interpolate(alpha: number): void {
@@ -189,6 +201,7 @@ export class Vehicle {
     resetParts(this.parts);
     this.partStatus = updateParts(this.parts, 0, 0);
     this.smoothedSteer = 0;
+    this.collisionDamageReadyAt = 0;
     for (let index = 0; index < 4; index += 1) {
       this.physics.controller.setWheelSteering(index, 0);
       this.physics.controller.setWheelEngineForce(index, 0);
