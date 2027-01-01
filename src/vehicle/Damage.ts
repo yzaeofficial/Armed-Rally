@@ -86,6 +86,7 @@ export function onTireHit(state: DamageState, wheelIndex: number): boolean {
 export function tickTire(tire: TireDamage, dt: number): boolean {
   if (tire.isFlat || tire.sagRemaining <= 0) return false;
   tire.sagRemaining = Math.max(0, tire.sagRemaining - Math.max(0, dt));
+  if (tire.sagRemaining < 1e-6) tire.sagRemaining = 0;
   tire.health = 100 * Math.min(1, Math.max(0, tire.sagRemaining / SAG_DURATION_SECONDS));
   if (tire.sagRemaining === 0) {
     tire.isFlat = true;
