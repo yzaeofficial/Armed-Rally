@@ -6,6 +6,7 @@ import type { QualityTier } from "../core/Quality";
 import { createVehiclePhysics, disposeVehiclePhysics, type VehiclePhysics } from "../physics/Physics";
 import { VEHICLE_TUNING, DRIVE_FORCE, BRAKE_FORCE, MAX_SPEED_MPS, SHRED_SPEED_LIMIT_MPS } from "../physics/Tuning";
 import { createDamageState, updateDamage, getWheelGrip, resetDamage, type DamageState } from "./Damage";
+import { createPartDamageState, updateParts, applyPartHit, resetParts, type PartDamageState, type PartUpdate } from "./Parts";
 
 export interface VehicleOptions {
   id: string;
@@ -28,6 +29,8 @@ export class Vehicle {
   readonly model: CarModelParts["root"];
   readonly modelParts: CarModelParts;
   readonly damage: DamageState;
+  readonly parts: PartDamageState;
+  partStatus: PartUpdate;
   readonly lastInput: InputState = { steer: 0, throttle: 1, brake: 0, handbrake: 0 };
   private readonly world: RAPIER.World;
   private readonly scene: THREE.Scene;
@@ -51,6 +54,8 @@ export class Vehicle {
     this.scene.add(this.model);
     this.physics = createVehiclePhysics(world, options.position, options.yaw);
     this.damage = createDamageState();
+    this.parts = createPartDamageState();
+    this.partStatus = updateParts(this.parts, 0, 0);
     this.wheelMaterials = this.modelParts.tireMeshes.map(() => new THREE.MeshStandardMaterial({ color: 0x252629, roughness: 0.94 }));
     this.modelParts.tireMeshes.forEach((mesh, index) => { mesh.material = this.wheelMaterials[index]!; });
     this.syncFromPhysics();
@@ -87,6 +92,7 @@ export class Vehicle {
     this.lastInput.throttle = input.throttle;
     this.lastInput.brake = input.brake;
     this.lastInput.handbrake = input.handbrake;
+    this.syncFromPhysics();
     const speed = this.getSpeed();
     this.cachedSpeed = speed;
     this.previousPosition.copy(this.currentPosition);
@@ -107,9 +113,10 @@ export class Vehicle {
     );
     const steerAngle = this.smoothedSteer * maxSteer;
     const damageEffects = updateDamage(this.damage, dt, speed, elapsed, input.throttle, input.brake);
+    this.partStatus = updateParts(this.parts, dt, input.throttle);
     const engineLimit = this.damage.shredded ? SHRED_SPEED_LIMIT_MPS : MAX_SPEED_MPS;
     const engineForce = Math.min(DRIVE_FORCE, Math.max(0, (engineLimit - speed) * 180)) *
-      input.throttle * (inMud ? MUD_ENGINE_MULTIPLIER : 1);
+      input.throttle * this.partStatus.enginePower * (inMud ? MUD_ENGINE_MULTIPLIER : 1);
     const drive = speed < engineLimit ? Math.min(DRIVE_FORCE, engineForce) : 0;
     const brakeForce = input.brake * BRAKE_FORCE;
     const wheelController = this.physics.controller;
@@ -148,6 +155,14 @@ export class Vehicle {
     }
   }
 
+  syncForRace(): void {
+    this.syncFromPhysics();
+  }
+
+  applyPartImpact(localPoint: THREE.Vector3): void {
+    applyPartHit(this.parts, localPoint);
+  }
+
   interpolate(alpha: number): void {
     this.syncFromPhysics();
     this.model.position.copy(this.previousPosition).lerp(this.currentPosition, alpha);
@@ -166,6 +181,8 @@ export class Vehicle {
     this.physics.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     this.physics.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
     resetDamage(this.damage);
+    resetParts(this.parts);
+    this.partStatus = updateParts(this.parts, 0, 0);
     this.smoothedSteer = 0;
     this.physics.controller.resetSuspension();
     this.syncFromPhysics();
