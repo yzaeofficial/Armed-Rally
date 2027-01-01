@@ -263,3 +263,7 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 
 ## Recent updates
 - `src/ui/Hud.ts`: correct the sagging-tire label reference to the declared `TIRE_LABELS` constant.
+
+
+## Recent updates
+- `src/vehicle/Vehicle.ts`: calculate speed with `Math.hypot` from Rapier's plain vector and apply yaw force with Rapier 3D `addTorque` (not the 2D-only `applyTorque`).
