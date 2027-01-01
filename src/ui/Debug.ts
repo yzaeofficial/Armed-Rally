@@ -40,16 +40,16 @@ export class DebugPanel {
     this.frames = 0;
     const info = renderer.info;
     const tires = vehicle.damage.tires.map((tire, index) =>
-      \`T\${index}: h=\${tire.health.toFixed(0)} sag=\${tire.sagRemaining.toFixed(2)} flat=\${tire.isFlat} grip=\${tire.isFlat ? "0.35" : tire.sagRemaining > 0 ? (0.6 + 0.4 * tire.health / 100).toFixed(2) : "1.00"}\`
+      `T${index}: h=${tire.health.toFixed(0)} sag=${tire.sagRemaining.toFixed(2)} flat=${tire.isFlat} grip=${tire.isFlat ? "0.35" : tire.sagRemaining > 0 ? (0.6 + 0.4 * tire.health / 100).toFixed(2) : "1.00"}`
     ).join("\n");
     this.element.textContent = [
-      \`FPS \${this.fps.toFixed(1)} · draws \${info.render.calls} · tris \${info.render.triangles} · textures \${info.memory.textures}\`,
-      \`Tier: \${renderer.shadowMap.enabled ? "shadows on" : "shadows off"}\`,
-      \`Speed \${(vehicle.getSpeed() * 3.6).toFixed(1)} km/h · position \${race.getPosition(vehicle)} · yaw \${(vehicle.getYaw() * 180 / Math.PI).toFixed(1)}°\`,
-      \`Input steer \${input.steer.toFixed(2)} throttle \${input.throttle.toFixed(2)} brake \${input.brake.toFixed(2)}\`,
-      \`Heat \${vehicle.damage.heat.toFixed(1)} shredded \${vehicle.damage.shredded}\`,
+      `FPS ${this.fps.toFixed(1)} · draws ${info.render.calls} · tris ${info.render.triangles} · textures ${info.memory.textures}`,
+      `Tier: ${renderer.shadowMap.enabled ? "shadows on" : "shadows off"}`,
+      `Speed ${(vehicle.getSpeed() * 3.6).toFixed(1)} km/h · position ${race.getPosition(vehicle)} · yaw ${(vehicle.getYaw() * 180 / Math.PI).toFixed(1)}°`,
+      `Input steer ${input.steer.toFixed(2)} throttle ${input.throttle.toFixed(2)} brake ${input.brake.toFixed(2)}`,
+      `Heat ${vehicle.damage.heat.toFixed(1)} shredded ${vehicle.damage.shredded}`,
       tires,
-      \`Race \${race.elapsedSeconds.toFixed(1)}s · audio \${sound.contextState} · voices \${sound.voiceCount}\`,
+      `Race ${race.elapsedSeconds.toFixed(1)}s · audio ${sound.contextState} · voices ${sound.voiceCount}`,
       "F3: hide diagnostics"
     ].join("\n");
   }
