@@ -2,17 +2,17 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `tsconfig.json` (commit `77923b5fca30e817a4c398a2e5afc225849dbf1b`).
+Last completed spec file: `vite.config.ts` (commit `92572a489479646bf47d6a17110f40ac28be684b`).
 
 ## Files done
 - `package.json`
 - `tsconfig.json`
-
-## Working on
 - `vite.config.ts`
 
-## Files left
+## Working on
 - `vitest.config.ts`
+
+## Files left
 - `index.html`
 - `.gitignore`
 - `.github/workflows/ci.yml`
@@ -68,8 +68,8 @@ Last completed spec file: `tsconfig.json` (commit `77923b5fca30e817a4c398a2e5afc
 - Strict TypeScript; coordinate conventions: Y-up, forward +Z, left +X, right -X.
 - Combat modules are typed no-op stubs only: no targeting, firing, ray-hit resolution, or weapon-effect implementation.
 - Implement the permitted driving, vehicle handling and damage simulation, Woods track, AI driving, race flow, controls, HUD, settings, rendering, and non-combat audio.
-- The seven exact dependency versions in package.json were verified on npm's public package pages; local `npm view` cannot run because the container has no DNS/network access.
-- Package lock, npm install, tests, and build remain pending because the container cannot reach npm.
+- Exact dependency versions are published on npm. The local `npm view` CLI cannot execute because the container has no DNS/network access.
+- Package lock, dependency installation, tests, and build remain pending because the container cannot reach npm.
 
 ## SKIPPED
 - Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
