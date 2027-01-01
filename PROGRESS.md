@@ -165,6 +165,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/ui/ControlMenu.ts`: wire manual throttle visibility, quality changes and exposure updates.
 
+## Recent updates
+- `src/main.ts`: apply live rendering quality and exposure settings.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
