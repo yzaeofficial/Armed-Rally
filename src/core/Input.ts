@@ -128,17 +128,21 @@ export class InputManager {
         return;
       }
     }
-    if (this.settings.controlType !== "joystick" || event.clientX > window.innerWidth * 0.55 || this.joystickPointer !== null) return;
+    const steerPad = target instanceof HTMLElement ? target.closest<HTMLElement>("#steer-pad") : null;
+    if (this.settings.controlType !== "joystick" || !steerPad || this.joystickPointer !== null) return;
     event.preventDefault();
     this.joystickPointer = event.pointerId;
     this.joystickStartX = event.clientX;
     this.joystickX = 0;
     this.pointerRoles.set(event.pointerId, "joystick");
+    steerPad.setPointerCapture?.(event.pointerId);
   };
 
   private readonly onPointerMove = (event: PointerEvent): void => {
     if (this.joystickPointer !== event.pointerId) return;
     this.joystickX = Math.max(-1, Math.min(1, (event.clientX - this.joystickStartX) / 60));
+    const knob = this.root.getElementById("steer-knob");
+    if (knob) knob.style.transform = `translateX(${this.joystickX * 38}px)`;
   };
 
   private readonly onPointerUp = (event: PointerEvent): void => {
@@ -150,6 +154,8 @@ export class InputManager {
     if (this.joystickPointer === event.pointerId) {
       this.joystickPointer = null;
       this.joystickX = 0;
+      const knob = this.root.getElementById("steer-knob");
+      if (knob) knob.style.transform = "translateX(0px)";
     }
   };
 
