@@ -65,6 +65,9 @@ Last completed spec file: `src/ui/Overlays.ts` (commit `351a8b0ac309e3171a954058
 - `src/tests/lightprobes.test.ts`
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
+## Recent updates
+- `src/core/Input.ts` updated: keyboard mapping extracted as a pure helper; removed invalid `speedAssist` field access.
+
 ## Decisions
 - HUD presents speed, lap/time, rank and tire states; passenger status is "PASSENGER IDLE" because combat is disabled.
 - Settings are persisted defensively to localStorage and include control, quality, volume and display preferences.
