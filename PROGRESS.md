@@ -210,6 +210,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/audio/Sound.ts`: remove unused compressor reference while retaining the connected compressor node.
 
+## Recent updates
+- `src/world/Woods.ts`: mark unused quality argument intentionally optional for terrain generation.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
