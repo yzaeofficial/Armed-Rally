@@ -24,7 +24,7 @@
       .status-chip { display: inline-block; font-size: 11px; padding: 4px 7px; border-radius: 10px; background: #455d42; margin-top: 6px; }
       .controls { position: absolute; inset: auto 0 max(14px, env(safe-area-inset-bottom)) 0; pointer-events: none; display: flex; justify-content: space-between; padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right)); }
       .control-cluster { display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
-      .control-button { width: 76px; height: 76px; border-radius: 50%; border: 2px solid #ffffff55; background: #151a14aa; color: white; font-weight: 800; font-size: 14px; touch-action: none; }
+      .control-button { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #ffffff55; background: #151a14aa; color: white; font-weight: 800; font-size: 14px; touch-action: none; }
       .control-button:active { background: #a45d31cc; }
       .steer-pad { width: 132px; height: 132px; border: 2px solid #ffffff55; border-radius: 50%; background: #151a14aa; position: relative; pointer-events: auto; touch-action: none; display: grid; place-items: center; }
       .steer-pad::before { content: ""; position: absolute; width: 82px; height: 82px; border: 1px solid #ffffff35; border-radius: 50%; }
@@ -53,7 +53,7 @@
       <div class="controls" id="touch-controls">
         <div id="steer-pad" class="steer-pad" aria-label="Steering joystick"><div id="steer-knob" class="steer-knob"></div></div>
         <div id="button-steering" class="control-cluster" hidden><button id="steer-left" class="control-button">LEFT</button><button id="steer-right" class="control-button">RIGHT</button></div>
-        <div class="control-cluster"><button id="handbrake" class="control-button">E-BRAKE</button><button id="brake" class="control-button">BRAKE</button><button id="throttle" class="control-button">GAS</button></div>
+        <div class="control-cluster"><button id="handbrake" class="control-button">E-BRAKE</button><button id="brake" class="control-button">BRAKE</button><button id="throttle" class="control-button" hidden>GAS</button><button id="reset-button" class="control-button">RESET</button></div>
       </div>
       <div id="debug" hidden></div>
       <div id="notice" class="notice" hidden></div>
