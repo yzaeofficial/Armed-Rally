@@ -124,7 +124,7 @@ async function startGame(): Promise<void> {
   const loop = new FixedStepLoop(
     (dt) => {
       elapsed += dt;
-      const rawInput = controls.update(dt);
+      const rawInput = controls.update(dt, player.getSpeed());
       const playerInput = race.isGo ? rawInput : { ...rawInput, throttle: 0, brake: 1 };
       const playerInMud = woods.mud.contains(player.position);
       if (playerInMud && !wasPlayerInMud) sound.playMudSplash(player.getSpeed());
