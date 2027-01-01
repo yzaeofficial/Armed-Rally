@@ -120,6 +120,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/main.ts`: pass generated Woods heightfield samples into Rapier world creation.
 
+## Recent updates
+- `src/core/Input.ts`: refresh steering target in joystick, tilt, and button modes every input tick.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
