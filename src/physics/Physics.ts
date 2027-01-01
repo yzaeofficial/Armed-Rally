@@ -7,23 +7,40 @@ export interface VehiclePhysics {
   controller: RAPIER.DynamicRayCastVehicleController;
 }
 
+export interface TerrainHeightfield {
+  heights: Float32Array;
+  sampleCount: number;
+  size: number;
+}
+
 const GRAVITY = { x: 0, y: -9.81, z: 0 };
 const GROUND_HALF_EXTENTS = { x: 130, y: 0.2, z: 130 };
 
-export async function createPhysicsWorld(): Promise<RAPIER.World> {
+export async function createPhysicsWorld(terrain?: TerrainHeightfield): Promise<RAPIER.World> {
   await RAPIER.init();
   const world = new RAPIER.World(GRAVITY);
   world.timestep = VEHICLE_TUNING.fixedStep;
   world.integrationParameters.numSolverIterations = 8;
 
   const groundBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
-  const ground = RAPIER.ColliderDesc.cuboid(
-    GROUND_HALF_EXTENTS.x,
-    GROUND_HALF_EXTENTS.y,
-    GROUND_HALF_EXTENTS.z
-  ).setTranslation(0, -GROUND_HALF_EXTENTS.y, 0);
-  ground.setFriction(1.1);
-  world.createCollider(ground, groundBody);
+  if (terrain && terrain.heights.length === terrain.sampleCount * terrain.sampleCount) {
+    const heightfield = RAPIER.ColliderDesc.heightfield(
+      terrain.sampleCount,
+      terrain.sampleCount,
+      terrain.heights,
+      { x: terrain.size, y: 1, z: terrain.size }
+    );
+    heightfield.setFriction(1.1);
+    world.createCollider(heightfield, groundBody);
+  } else {
+    const ground = RAPIER.ColliderDesc.cuboid(
+      GROUND_HALF_EXTENTS.x,
+      GROUND_HALF_EXTENTS.y,
+      GROUND_HALF_EXTENTS.z
+    ).setTranslation(0, -GROUND_HALF_EXTENTS.y, 0);
+    ground.setFriction(1.1);
+    world.createCollider(ground, groundBody);
+  }
   return world;
 }
 
