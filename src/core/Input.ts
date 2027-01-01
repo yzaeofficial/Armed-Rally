@@ -128,13 +128,23 @@ export class InputManager {
         return;
       }
     }
-    const steerPad = target instanceof HTMLElement ? target.closest<HTMLElement>("#steer-pad") : null;
-    if (this.settings.controlType !== "joystick" || !steerPad || this.joystickPointer !== null) return;
+    if (this.settings.controlType !== "joystick" || this.joystickPointer !== null) return;
+    if (target instanceof HTMLElement && target.closest("button, .hud-panel, .overlay, #notice, #debug")) return;
+    const steeringHalf = this.settings.leftHanded
+      ? event.clientX > window.innerWidth * 0.5
+      : event.clientX < window.innerWidth * 0.5;
+    if (!steeringHalf) return;
+    const steerPad = this.root.getElementById("steer-pad");
+    if (!(steerPad instanceof HTMLElement)) return;
     event.preventDefault();
     this.joystickPointer = event.pointerId;
     this.joystickStartX = event.clientX;
     this.joystickX = 0;
     this.pointerRoles.set(event.pointerId, "joystick");
+    steerPad.style.position = "fixed";
+    steerPad.style.left = `${event.clientX}px`;
+    steerPad.style.top = `${event.clientY}px`;
+    steerPad.style.transform = "translate(-50%, -50%)";
     steerPad.setPointerCapture?.(event.pointerId);
   };
 
@@ -156,10 +166,17 @@ export class InputManager {
       this.joystickX = 0;
       const knob = this.root.getElementById("steer-knob");
       if (knob) knob.style.transform = "translateX(0px)";
+      const steerPad = this.root.getElementById("steer-pad");
+      if (steerPad instanceof HTMLElement) {
+        steerPad.style.position = "";
+        steerPad.style.left = "";
+        steerPad.style.top = "";
+        steerPad.style.transform = "";
+      }
     }
   };
 
-  update(dt: number): InputState {
+  update(dt: number, speedMps = 0): InputState {
     this.elapsed += dt;
     const left = this.held.has("left") || this.keys.has("a") || this.keys.has("arrowleft");
     const right = this.held.has("right") || this.keys.has("d") || this.keys.has("arrowright");
@@ -171,6 +188,7 @@ export class InputManager {
       tiltSteer(this.gamma, this.settings.tiltNeutral, this.settings.steerSensitivity, this.settings.tiltInvert),
       this.elapsed
     );
+    if (this.settings.controlType === "buttons" && speedMps < 8.333) target = Math.max(-1, Math.min(1, target * 1.3));
     this.steerTarget = target;
     this.current.steer = rampSteer(this.current.steer, this.steerTarget, dt);
     const assistedSteer = Math.max(-1, Math.min(1, this.current.steer));
