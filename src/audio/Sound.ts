@@ -95,9 +95,13 @@ export class SoundManager {
     const speedKmh = speedMps * 3.6;
     this.engine?.update(speedKmh, input.throttle);
     this.wind?.update(speedKmh, input.throttle);
-    const sagFactor = damage
-      ? damage.tires.reduce((maximum, tire) => Math.max(maximum, 1 - tire.health / 100), 0)
-      : 0;
+    let sagFactor = 0;
+    if (damage) {
+      for (let index = 0; index < damage.tires.length; index += 1) {
+        const tireSag = 1 - damage.tires[index]!.health / 100;
+        if (tireSag > sagFactor) sagFactor = tireSag;
+      }
+    }
     this.tireHiss?.update(speedKmh, sagFactor);
     this.rimScrape?.update(speedKmh, damage?.shredded ? 1 : 0);
     const squeal = input.brake > 0.7 && speedKmh > 30;
