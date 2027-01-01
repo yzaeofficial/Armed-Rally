@@ -65,7 +65,7 @@ export function applyPartHit(state: PartDamageState, localPoint: THREE.Vector3):
   return part;
 }
 
-export function updateParts(state: PartDamageState, dt: number, throttle: number): PartUpdate {
+export function updateParts(state: PartDamageState, dt: number, throttle: number, output?: PartUpdate): PartUpdate {
   const step = Math.max(0, dt);
   if (state.fuelLeaks > 0) state.fuelPercent = Math.max(0, state.fuelPercent - 0.5 * state.fuelLeaks * step);
   if (throttle > 0.3) state.radiatorTemperature += 8 * step;
@@ -78,20 +78,19 @@ export function updateParts(state: PartDamageState, dt: number, throttle: number
   if (state.radiatorTemperature > 60) enginePower *= 0.8;
   if (state.fuelPercent <= 0 || state.engineHealth <= 0 || state.radiatorCutout) enginePower = 0;
 
-  const warnings: string[] = [];
-  if (state.fuelLeaks > 0) warnings.push("FUEL LEAK");
-  if (state.engineHealth < 100) warnings.push("ENGINE");
-  if (state.radiatorTemperature > 60) warnings.push("OVERHEAT");
-  if (state.windshieldCracks > 0) warnings.push("WINDSHIELD");
-  return {
-    enginePower,
-    engineStopped: enginePower === 0,
-    visibilityFar: Math.max(35, 60 - state.windshieldCracks * 10),
-    warnings,
-    fuelDrip: state.fuelLeaks > 0,
-    heavySmoke: state.engineHealth === 0,
-    lightSmoke: state.engineHealth > 0 && state.engineHealth <= 50
-  };
+  const result = output ?? { enginePower: 1, engineStopped: false, visibilityFar: 60, warnings: [], fuelDrip: false, heavySmoke: false, lightSmoke: false };
+  result.warnings.length = 0;
+  if (state.fuelLeaks > 0) result.warnings.push("FUEL LEAK");
+  if (state.engineHealth < 100) result.warnings.push("ENGINE");
+  if (state.radiatorTemperature > 60) result.warnings.push("OVERHEAT");
+  if (state.windshieldCracks > 0) result.warnings.push("WINDSHIELD");
+  result.enginePower = enginePower;
+  result.engineStopped = enginePower === 0;
+  result.visibilityFar = Math.max(35, 60 - state.windshieldCracks * 10);
+  result.fuelDrip = state.fuelLeaks > 0;
+  result.heavySmoke = state.engineHealth === 0;
+  result.lightSmoke = state.engineHealth > 0 && state.engineHealth <= 50;
+  return result;
 }
 
 export function resetParts(state: PartDamageState): void {
