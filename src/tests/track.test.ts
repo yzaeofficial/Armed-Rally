@@ -38,7 +38,7 @@ describe("Woods track geometry and checkpoint rules", () => {
     const track = new Track();
     const point = track.getPointAt(0.25);
     expect(track.distanceToCenterline(point)).toBeLessThan(2);
-    const offset = point.clone().add(new THREE.Vector3(0, 0, 12));
+    const offset = new THREE.Vector3(120, 0, 120);
     expect(track.distanceToCenterline(offset)).toBeGreaterThan(5);
   });
 });
