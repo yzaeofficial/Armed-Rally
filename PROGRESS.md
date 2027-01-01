@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/ui/Debug.ts` (commit `0add6ef61985098cbb0b7be773b699d8463cb09d`).
+Last completed spec file: `src/ui/Overlays.ts` (commit `351a8b0ac309e3171a954058fddee914a25e8a25`).
 
 ## Files done
 - `package.json`
@@ -51,12 +51,12 @@ Last completed spec file: `src/ui/Debug.ts` (commit `0add6ef61985098cbb0b7be773b
 - `src/ui/Hud.ts`
 - `src/ui/ControlMenu.ts`
 - `src/ui/Debug.ts`
+- `src/ui/Overlays.ts`
 
 ## Working on
-- `src/ui/Overlays.ts`
+- `src/tests/damage.test.ts`
 
 ## Files left
-- `src/ui/Overlays.ts`
 - `src/tests/damage.test.ts`
 - `src/tests/gunner.test.ts`
 - `src/tests/input.test.ts`
