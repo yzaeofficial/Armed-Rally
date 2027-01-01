@@ -134,7 +134,13 @@ export class RaceManager {
       const crossedForward = state.previousSignedDistance < 0 && currentDistance >= 0;
       const insideWidth = sideDistance(car.position, checkpoint.position, checkpoint.tangent) <= CHECKPOINT_HALF_WIDTH;
       if (crossedForward && insideWidth) this.passCheckpoint(car, state);
-      state.previousSignedDistance = currentDistance;
+      // After a checkpoint advances, establish the signed distance for the newly expected plane.
+      const activeCheckpoint = this.track.checkpoints[state.nextCheckpoint]!;
+      state.previousSignedDistance = signedPlaneDistance(
+        car.position,
+        activeCheckpoint.position,
+        activeCheckpoint.tangent
+      );
     }
 
     const player = this.cars[0];
