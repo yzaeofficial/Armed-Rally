@@ -3,6 +3,7 @@ import type { InputState } from "../core/Input";
 import type { Vehicle } from "../vehicle/Vehicle";
 import type { RaceManager } from "../race/Race";
 import type { SoundManager } from "../audio/Sound";
+import type { QualityTier } from "../core/Quality";
 
 export class DebugPanel {
   private readonly element: HTMLElement | null;
@@ -28,7 +29,10 @@ export class DebugPanel {
     vehicle: Vehicle,
     input: InputState,
     race: RaceManager,
-    sound: SoundManager
+    sound: SoundManager,
+    tier: QualityTier,
+    cascadeCount: number,
+    aoEnabled: boolean
   ): void {
     if (!this.enabled || !this.element) return;
     const dt = Math.min(0.1, this.clock.getDelta());
@@ -44,7 +48,7 @@ export class DebugPanel {
     ).join("\n");
     this.element.textContent = [
       `FPS ${this.fps.toFixed(1)} · draws ${info.render.calls} · tris ${info.render.triangles} · textures ${info.memory.textures}`,
-      `Tier: ${renderer.shadowMap.enabled ? "shadows on" : "shadows off"}`,
+      `Tier: ${tier.toUpperCase()} · cascades ${cascadeCount} · AO ${aoEnabled ? "ON" : "OFF"}`,
       `Speed ${(vehicle.getSpeed() * 3.6).toFixed(1)} km/h · position ${race.getPosition(vehicle)} · yaw ${(vehicle.getYaw() * 180 / Math.PI).toFixed(1)}°`,
       `Input steer ${input.steer.toFixed(2)} throttle ${input.throttle.toFixed(2)} brake ${input.brake.toFixed(2)}`,
       `Heat ${vehicle.damage.heat.toFixed(1)} shredded ${vehicle.damage.shredded}`,
