@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/race/Race.ts` (commit `a2154dfa045e0ec9dd8f522173e16fb7eb75bc2c`).
+Last completed spec file: `src/audio/Sound.ts` (commit `46e2f7e7312767a5701371b50339163f1cb8d175`).
 
 ## Files done
 - `package.json`
@@ -46,12 +46,12 @@ Last completed spec file: `src/race/Race.ts` (commit `a2154dfa045e0ec9dd8f522173
 - `src/combat/Effects.ts`
 - `src/ai/EnemyDriver.ts`
 - `src/race/Race.ts`
-
-## Working on
 - `src/audio/Sound.ts`
 
-## Files left
+## Working on
 - `src/audio/Synth.ts`
+
+## Files left
 - `src/ui/Hud.ts`
 - `src/ui/ControlMenu.ts`
 - `src/ui/Debug.ts`
@@ -65,17 +65,17 @@ Last completed spec file: `src/race/Race.ts` (commit `a2154dfa045e0ec9dd8f522173
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Race logic uses 8 forward-only checkpoint planes, player-only 3-lap finish and enemy 20 s DNF window.
-- Pure-pursuit AI uses same lane traffic slowdown and front-flat speed reduction.
-- Combat modules are typed no-op stubs; no target or projectile simulation.
-- P1 part damage code includes fuel, engine, radiator, and windshield; gun mount remains disabled.
-- CSM/SSAO and motion blur not implemented.
-- npm CLI/lockfile/install/test/build remain blocked by network/DNS.
+- Audio is Web Audio API-only and procedural by default; no mandatory external sound files.
+- Audio has engine/tires/impacts/ambience/UI buses, master gain, compressor, suspension/resume fade, and a 24-voice cap.
+- Non-combat audio only. No weapons audio bus or gunfire sound recipe.
+- Combat modules remain inert typed stubs.
+- CSM/SSAO and motion blur remain unimplemented.
+- npm CLI, lockfile generation, install, tests, and build blocked by network/DNS.
 
 ## SKIPPED
-- Section 7 gunner, ballistics, and combat effects: no-op only, for safety; acceptance I/J skipped.
-- CSM/SSAO, P1 motion blur; no weapon tests.
+- Section 7 combat and sound effects; inert stubs only, for safety.
+- High-tier CSM/SSAO and P1 motion blur.
 
 ## STATUS
-- Tests/build not run; dependency installation unavailable.
+- Tests/build not run; no dependencies available offline.
 - package-lock.json not generated.
