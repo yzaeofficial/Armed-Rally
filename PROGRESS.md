@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/render/LightProbes.ts` (commit `f3fc935eb32f33e4ecc7480e41f1622314c6b317`).
+Last completed spec file: `src/render/Camera.ts` (commit `e8ed99afbae4a7f29e91b8b52a4d8b73080b31ae`).
 
 ## Files done
 - `package.json`
@@ -31,12 +31,12 @@ Last completed spec file: `src/render/LightProbes.ts` (commit `f3fc935eb32f33e4e
 - `src/render/Sky.ts`
 - `src/render/Lighting.ts`
 - `src/render/LightProbes.ts`
-
-## Working on
 - `src/render/Camera.ts`
 
-## Files left
+## Working on
 - `src/render/PostFx.ts`
+
+## Files left
 - `src/world/Woods.ts`
 - `src/world/Track.ts`
 - `src/world/Trees.ts`
