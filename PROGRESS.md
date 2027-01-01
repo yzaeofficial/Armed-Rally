@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `public/lighting/README.md` (commit `87fa2a9849087a415e0f0f7ef7cd0ddda9aba98d`).
+Last completed spec file: `src/main.ts` (commit `19e2b313ff2d610a765c0030fb3d190c7c702edf`).
 
 ## Files done
 - `package.json`
@@ -16,12 +16,12 @@ Last completed spec file: `public/lighting/README.md` (commit `87fa2a9849087a415
 - `public/audio/README.md`
 - `public/textures/README.md`
 - `public/lighting/README.md`
-
-## Working on
 - `src/main.ts`
 
-## Files left
+## Working on
 - `src/core/Settings.ts`
+
+## Files left
 - `src/core/Input.ts`
 - `src/core/Quality.ts`
 - `src/core/Assets.ts`
@@ -68,14 +68,14 @@ Last completed spec file: `public/lighting/README.md` (commit `87fa2a9849087a415
 - Strict TypeScript; Y-up, forward +Z, left +X, right -X.
 - Combat modules will be typed no-op stubs only; no targeting, firing, hit resolution, or weapon-effect implementation.
 - Focus on permitted racing, vehicle handling/damage, Woods track, opponent driving, race flow, controls, HUD, settings, rendering, and non-combat audio.
-- Exact dependency versions are published on npm; local `npm view` cannot run because the container has no network/DNS.
+- Exact dependency versions are confirmed published on npm. The local `npm view` CLI cannot run because this container has no network/DNS.
 - Package lock and local npm checks remain blocked by the unavailable registry connection.
 
 ## SKIPPED
 - Section 7 gunner targeting, ballistics, and weapon effects: no-op stubs only, for safety; acceptance items I/J are skipped.
-- No weapon-targeting or projectile-resolution tests.
+- No tests for targeting, projectile direction/spread, hit selection, or line-of-sight.
 
 ## STATUS
 - Repo inspected before editing; it initially contained only `README.md` and `package.json`.
-- Local tests/build not run: no dependencies installed and no npm network access.
+- Local tests/build not run: no installed dependencies and no npm network access.
 - `package-lock.json` not generated yet.
