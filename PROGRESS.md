@@ -289,3 +289,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/render/Lighting.ts`: replace the single high-tier directional shadow with CSM (4 cascades, 2048px maps, 120m maximum distance); retain the single 1024px directional shadow on Low. Added material setup, per-frame CSM updates, tier switching, and cleanup.
+
+
+## Recent updates
+- `src/render/PostFx.ts`: add a High-only N8AO pass at 0.5m radius, 1.7 intensity, Performance sampling and half resolution; Low renders directly with no AO. Includes resize, context-rebuild, tier switching, and disposal.
