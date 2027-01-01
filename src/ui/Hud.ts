@@ -13,7 +13,7 @@ function setText(documentRef: Document, id: string, value: string): void {
 function formatTime(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
   const remaining = seconds % 60;
-  return \`\${String(minutes).padStart(2, "0")}:\${remaining.toFixed(1).padStart(4, "0")}\`;
+  return `${String(minutes).padStart(2, "0")}:${remaining.toFixed(1).padStart(4, "0")}`;
 }
 
 export class Hud {
@@ -28,7 +28,7 @@ export class Hud {
     const progress = race.getProgress(vehicle);
     const lap = Math.min(3, progress.lap + 1);
     setText(this.document, "speed", speed);
-    setText(this.document, "lap", \`Lap \${lap}/3\`);
+    setText(this.document, "lap", `Lap ${lap}/3`);
     setText(this.document, "lap-time", formatTime(progress.lapElapsed));
     setText(this.document, "race-timer", formatTime(race.elapsedSeconds));
     setText(this.document, "race-position", RACE_POSITIONS[Math.min(2, race.getPosition(vehicle) - 1)] ?? "3rd");
@@ -39,7 +39,7 @@ export class Hud {
       if (!element) continue;
       element.classList.toggle("sag", !tire.isFlat && tire.sagRemaining > 0);
       element.classList.toggle("flat", tire.isFlat);
-      const label = tire.isFlat ? \`\${TIRE_LABELS[index]} F\` : tire.sagRemaining > 0 ? \`\${tireLabels[index]} S\` : tireLabels[index]!;
+      const label = tire.isFlat ? `${TIRE_LABELS[index]} F` : tire.sagRemaining > 0 ? `${tireLabels[index]} S` : tireLabels[index]!;
       if (element.textContent !== label) element.textContent = label;
     }
 
