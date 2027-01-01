@@ -30,6 +30,7 @@ export class Hud {
     setText(this.document, "speed", speed);
     setText(this.document, "lap", \`Lap \${lap}/3\`);
     setText(this.document, "lap-time", formatTime(progress.lapElapsed));
+    setText(this.document, "race-timer", formatTime(race.elapsedSeconds));
     setText(this.document, "race-position", RACE_POSITIONS[Math.min(2, race.getPosition(vehicle) - 1)] ?? "3rd");
 
     for (let index = 0; index < TIRE_IDS.length; index += 1) {
@@ -48,8 +49,8 @@ export class Hud {
     let warning = "PASSENGER IDLE";
     if (vehicle.damage.shredded) warning = "RIM DRAG, SLOW";
     else if (rearFlat && vehicle.getSpeed() > 11.1) warning = "FISHTAIL";
-    else if (frontLeft.isFlat || frontLeft.health < 70) warning = "PULL LEFT";
-    else if (frontRight.isFlat || frontRight.health < 70) warning = "PULL RIGHT";
+    else if (frontLeft.isFlat || (frontLeft.sagRemaining > 0 && frontLeft.health <= 70)) warning = "PULL LEFT";
+    else if (frontRight.isFlat || (frontRight.sagRemaining > 0 && frontRight.health <= 70)) warning = "PULL RIGHT";
     setText(this.document, "vehicle-warning", warning);
   }
 }
