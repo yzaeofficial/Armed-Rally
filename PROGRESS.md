@@ -195,6 +195,9 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## Recent updates
 - `src/main.ts`: add static collision shapes for every procedural Woods trunk.
 
+## Recent updates
+- `src/vehicle/Vehicle.ts`: vehicle/tree collision entry point now applies P1 part damage and tire sag through non-combat impact events, with a per-car cooldown.
+
 ## Decisions
 - P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
 - Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
