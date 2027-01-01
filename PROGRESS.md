@@ -255,3 +255,7 @@ Last completed spec file: `src/tests/lightprobes.test.ts` (commit `36ca61b426c82
 ## STATUS
 - Local npm CLI attempts failed with EAI_AGAIN (registry.npmjs.org DNS unavailable). GitHub Actions runner is now configured to do the required npm version checks, generate the lockfile, run npm ci/test/build, and push package-lock.json after successful checks.
 - Awaiting this workflow run; lockfile not yet present on main.
+
+
+## Recent updates
+- `src/physics/Physics.ts`: use the Rapier 0.21 `setIndexForwardAxis` property setter; the getter `indexForwardAxis` is read-only.
