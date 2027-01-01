@@ -9,6 +9,7 @@ export interface DamageState {
   heat: number;
   shredded: boolean;
   sparkRemaining: number;
+  effects: DamageEffects;
 }
 
 export interface DamageEffects {
@@ -33,13 +34,25 @@ export const HEAT_MIN_SPEED_MPS = 5.6;
 export const FISHTAIL_MIN_SPEED_MPS = 11;
 export const RIM_SPARK_INTERVAL_SECONDS = 0.1;
 
+function createDamageEffects(): DamageEffects {
+  return {
+    yawTorque: 0,
+    fishtailTorque: 0,
+    rimDrag: 0,
+    rimSpark: false,
+    newlyFlat: [],
+    newlyShredded: false
+  };
+}
+
 export function createDamageState(): DamageState {
   const tire = (): TireDamage => ({ health: 100, sagRemaining: 0, isFlat: false });
   return {
     tires: [tire(), tire(), tire(), tire()],
     heat: 0,
     shredded: false,
-    sparkRemaining: RIM_SPARK_INTERVAL_SECONDS
+    sparkRemaining: RIM_SPARK_INTERVAL_SECONDS,
+    effects: createDamageEffects()
   };
 }
 
@@ -48,7 +61,11 @@ export function cloneDamageState(state: DamageState): DamageState {
     tires: state.tires.map((tire) => ({ ...tire })) as DamageState["tires"],
     heat: state.heat,
     shredded: state.shredded,
-    sparkRemaining: state.sparkRemaining
+    sparkRemaining: state.sparkRemaining,
+    effects: {
+      ...state.effects,
+      newlyFlat: [...state.effects.newlyFlat]
+    }
   };
 }
 
@@ -121,15 +138,19 @@ export function updateDamage(
   throttle = 1,
   brake = 0
 ): DamageEffects {
-  const newlyFlat: number[] = [];
+  const effects = state.effects;
+  effects.newlyFlat.length = 0;
   let yawTorque = 0;
   for (let index = 0; index < 4; index += 1) {
     const tire = state.tires[index]!;
-    if (tickTire(tire, dt)) newlyFlat.push(index);
+    if (tickTire(tire, dt)) effects.newlyFlat.push(index);
     if (index < 2) yawTorque += frontPullTorque(index, tire, brake);
   }
 
-  const anyFlat = state.tires.some((tire) => tire.isFlat);
+  let anyFlat = false;
+  for (let index = 0; index < 4; index += 1) {
+    if (state.tires[index]!.isFlat) anyFlat = true;
+  }
   if (anyFlat && speed > HEAT_MIN_SPEED_MPS) state.heat = Math.min(SHRED_HEAT_THRESHOLD, state.heat + FLAT_HEAT_RATE * dt);
   else state.heat = Math.max(0, state.heat - COOLING_RATE * dt);
 
@@ -153,14 +174,12 @@ export function updateDamage(
     state.sparkRemaining = RIM_SPARK_INTERVAL_SECONDS;
   }
 
-  return {
-    yawTorque,
-    fishtailTorque: fishtailTorque(state, speed, elapsedSeconds, throttle),
-    rimDrag,
-    rimSpark,
-    newlyFlat,
-    newlyShredded
-  };
+  effects.yawTorque = yawTorque;
+  effects.fishtailTorque = fishtailTorque(state, speed, elapsedSeconds, throttle);
+  effects.rimDrag = rimDrag;
+  effects.rimSpark = rimSpark;
+  effects.newlyShredded = newlyShredded;
+  return effects;
 }
 
 export function resetDamage(state: DamageState): void {
@@ -172,4 +191,10 @@ export function resetDamage(state: DamageState): void {
   state.heat = 0;
   state.shredded = false;
   state.sparkRemaining = RIM_SPARK_INTERVAL_SECONDS;
+  state.effects.yawTorque = 0;
+  state.effects.fishtailTorque = 0;
+  state.effects.rimDrag = 0;
+  state.effects.rimSpark = false;
+  state.effects.newlyFlat.length = 0;
+  state.effects.newlyShredded = false;
 }
