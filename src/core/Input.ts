@@ -171,7 +171,7 @@ export class InputManager {
       tiltSteer(this.gamma, this.settings.tiltNeutral, this.settings.steerSensitivity, this.settings.tiltInvert),
       this.elapsed
     );
-    if (this.settings.controlType === "buttons" || left || right) this.steerTarget = target;
+    this.steerTarget = target;
     this.current.steer = rampSteer(this.current.steer, this.steerTarget, dt);
     const assistedSteer = Math.max(-1, Math.min(1, this.current.steer));
     this.current.steer = assistedSteer;
