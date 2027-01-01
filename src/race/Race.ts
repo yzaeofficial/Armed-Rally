@@ -128,6 +128,7 @@ export class RaceManager {
       this.countdown = Math.max(0, this.countdown - step);
       return;
     }
+    if (this.countdown > -0.75) this.countdown -= step;
     if (!this.finished) this.raceTime += step;
     for (const car of this.cars) {
       const state = this.progress.get(car);
