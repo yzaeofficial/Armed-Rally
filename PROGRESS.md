@@ -273,3 +273,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 ## Recent updates
 - Final verification: GitHub Actions run `53180847208` passed package-version verification, lockfile generation, `npm ci`, type-check, unit tests, and production build; `package-lock.json` was committed to `main`.
 - Remaining skipped scope is only the inert section 7 combat stub set; see SKIPPED for the TODO and reason.
+
+
+## Recent updates
+- `package.json`: add exact `n8ao@2.1.2` dependency for WebGL2-compatible screen-space ambient occlusion. Three.js r188 removed its built-in SAO/GTAO passes, so N8AO is the compatible WebGLRenderer path.
