@@ -58,7 +58,7 @@ async function startGame(): Promise<void> {
   addGoldenHourSky(scene);
   addLighting(scene, tier);
   const woods = createWoods(scene, track, random, tier);
-  const world = await createPhysicsWorld();
+  const world = await createPhysicsWorld({ heights: woods.heightmap, sampleCount: woods.sampleCount, size: woods.terrainSize });
   const playerSpawn = track.getSpawn(0);
   const player = new Vehicle(world, scene, {
     id: "player",
