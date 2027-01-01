@@ -47,7 +47,7 @@
     <div id="app">
       <div class="hud" aria-live="polite">
         <div class="hud-panel"><div id="speed" class="speed">0</div><div class="small">KM/H</div><div id="lap" class="small">Lap 1/3</div><div id="lap-time" class="small">00:00.0</div></div>
-        <div class="hud-panel" id="race-position">3rd</div>
+        <div class="hud-panel" id="race-position">3rd<div id="race-timer" class="small">00:00.0</div></div>
         <div class="right-stack"><button class="gear" id="settings-button" aria-label="Settings">⚙</button><div class="hud-panel"><div>TIRE STATUS</div><div class="tire-grid"><span id="tire-fl" class="tire">FL</span><span id="tire-fr" class="tire">FR</span><span id="tire-rl" class="tire">RL</span><span id="tire-rr" class="tire">RR</span></div><div id="vehicle-warning" class="small">READY</div></div></div>
       </div>
       <div class="controls" id="touch-controls">
@@ -57,6 +57,7 @@
       </div>
       <div id="debug" hidden></div>
       <div id="notice" class="notice" hidden></div>
+      <section id="loading" class="overlay" hidden><div class="card"><h1>PREPARING WOODS</h1><p id="loading-step">Building track and terrain…</p></div></section>
       <section id="welcome" class="overlay"><div class="card"><h1>ARMED RALLY</h1><p>Three laps through the Woods. Keep the car on the road, manage damaged tires, and beat the clock.</p><p>Landscape orientation required. Sound starts after your first tap.</p><button id="start-button" class="action">START RACE</button></div></section>
       <section id="settings" class="overlay" hidden><div class="card"><h1>SETTINGS</h1><p>Control mode and display options</p><div id="settings-content"></div><p><button id="close-settings" class="action">RESUME</button></p></div></section>
       <section id="results" class="overlay" hidden><div class="card"><h1>FINISH</h1><div id="results-content"></div><button id="restart-button" class="action">RESTART</button></div></section>
