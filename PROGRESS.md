@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/tests/input.test.ts` (commit `f2dd41a8b7c0a6435465d5d4e985d1e7f8d445e2`).
+Last completed spec file: `src/tests/track.test.ts` (commit `56eebbdbffb1c2594ef9cd366ad67f2cf9537e13`).
 
 ## Files done
 - `package.json`
@@ -55,37 +55,28 @@ Last completed spec file: `src/tests/input.test.ts` (commit `f2dd41a8b7c0a643546
 - `src/tests/damage.test.ts`
 - `src/tests/gunner.test.ts`
 - `src/tests/input.test.ts`
-- `src/tests/damage.test.ts`
-- `src/tests/gunner.test.ts`
-- `src/tests/input.test.ts`
+- `src/tests/track.test.ts`
 
 ## Working on
-- `src/tests/track.test.ts`
+- `src/tests/settings.test.ts`
 
 ## Files left
-- `src/tests/track.test.ts`
 - `src/tests/settings.test.ts`
 - `src/tests/lightprobes.test.ts`
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
-## Recent updates
-- `src/race/Race.ts`: recompute the previous signed distance against the next expected checkpoint after a valid pass, avoiding stale-plane crossing state.
-
-## Recent updates
-- `src/race/Race.ts`: exported the pure forward-crossing predicate so tests can assert that reverse passes are ignored.
-
 ## Decisions
-- Racing systems and damage tests cover sag timing, grip, pull torque, fishtail, heat/shred, input mappings and stub-safe combat boundaries.
-- Gunner/ballistic/effect tests assert disabled state only. They do not test aiming, targeting, spread, ray intersection, or weapon effects.
-- Combat interfaces remain no-op stubs.
-- True CSM/SSAO and P1 motion blur are not implemented.
-- Exact npm versions are published; CLI, lockfile, install, test and build are blocked by DNS/network unavailable in container.
+- P0 unit tests cover tire damage, input response, track closure, checkpoint direction, mud ellipses, settings validation/storage fallback, and light probe parsing/interpolation.
+- Gunner tests verify only that the safety stubs remain disabled; they do not assert targeting or weapon mechanics.
+- Runtime integration fixes and verification are next.
+- High CSM/SSAO and P1 motion blur are not implemented.
+- Exact npm versions are published; CLI/lockfile/install/test/build remain blocked by network/DNS.
 
 ## SKIPPED
-- Section 7 live combat systems and related acceptance I/J.
-- Gun targeting/projectile-resolution tests, CSM/SSAO, P1 motion blur.
-- Device behavior and performance acceptance items require phones.
+- Combat section 7 and acceptance I/J.
+- CSM/SSAO and P1 motion blur.
+- Real mobile device performance, tilt permission, multi-touch and WebGL-loss tests need phones.
 
 ## STATUS
-- Tests/build have not run; dependencies unavailable offline.
+- Tests/build not run; dependencies unavailable offline.
 - package-lock.json not generated yet.
