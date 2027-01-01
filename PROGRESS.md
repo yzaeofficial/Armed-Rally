@@ -7,6 +7,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Files done
 - `package.json`
+- `package-lock.json` (generated dependency lockfile)
 - `tsconfig.json`
 - `vite.config.ts`
 - `vitest.config.ts`
