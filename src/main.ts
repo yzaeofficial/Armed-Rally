@@ -1,10 +1,9 @@
-import * as THREE from "three";
 import { loadSettings } from "./core/Settings";
 import { InputManager } from "./core/Input";
 import { resolveQualityTier, QualityMonitor } from "./core/Quality";
 import { FixedStepLoop } from "./core/Loop";
 import { SeededRandom } from "./core/Random";
-import { createPhysicsWorld } from "./physics/Physics";
+import { createPhysicsWorld, stepPhysics } from "./physics/Physics";
 import { createRenderer } from "./render/Renderer";
 import { addGoldenHourSky } from "./render/Sky";
 import { addLighting } from "./render/Lighting";
@@ -43,15 +42,10 @@ function showFatal(message: string): void {
   }
 }
 
-function requireElement<T extends HTMLElement>(id: string): T {
-  const element = document.getElementById(id);
-  if (!element) throw new Error(`Missing required UI element: ${id}`);
-  return element as T;
-}
-
 async function startGame(): Promise<void> {
   if (!APP) throw new Error("Missing #app root");
   runtime?.dispose();
+  void sound.unlock();
   WELCOME?.setAttribute("hidden", "");
   RESULTS?.setAttribute("hidden", "");
   const tier = resolveQualityTier(STORAGE.settings.qualityTier);
@@ -71,7 +65,7 @@ async function startGame(): Promise<void> {
     yaw: playerSpawn.yaw,
     color: 0x496e9a,
     isPlayer: true
-  });
+  }, tier);
   const enemyVehicles = [1, 2].map((slot, index) => {
     const spawn = track.getSpawn(slot);
     return new Vehicle(world, scene, {
@@ -80,7 +74,7 @@ async function startGame(): Promise<void> {
       yaw: spawn.yaw,
       color: 0xc0392b,
       isPlayer: false
-    });
+    }, tier);
   });
   const vehicles = [player, ...enemyVehicles];
   const drivers = enemyVehicles.map((_, index) => new EnemyDriver(track, index === 0 ? -1 : 1));
@@ -95,21 +89,30 @@ async function startGame(): Promise<void> {
   const qualityMonitor = new QualityMonitor();
   let elapsed = 0;
   let wasFinished = false;
+  let lastCountdownLabel = "";
   let lastFrameMs = 16.7;
   const loop = new FixedStepLoop(
     (dt) => {
       elapsed += dt;
-      const playerInput = controls.update(dt);
+      race.update(dt);
+      if (race.countdownLabel && race.countdownLabel !== lastCountdownLabel) {
+        overlays.showNotice(race.countdownLabel, 700);
+      }
+      lastCountdownLabel = race.countdownLabel;
+      const rawInput = controls.update(dt);
+      const playerInput = race.isGo ? rawInput : { ...rawInput, throttle: 0, brake: 1 };
       const playerInMud = woods.mud.contains(player.position);
       player.step(dt, playerInput, elapsed, playerInMud);
       for (let i = 0; i < enemyVehicles.length; i += 1) {
         const enemy = enemyVehicles[i];
-        const enemyInput = drivers[i].update(enemy, vehicles, dt);
-        enemy.step(dt, enemyInput, elapsed, woods.mud.contains(enemy.position));
+        const enemyMud = woods.mud.contains(enemy.position);
+        const desiredInput = drivers[i]!.update(enemy, vehicles, dt, enemyMud);
+        const enemyInput = race.isGo ? desiredInput : { ...desiredInput, throttle: 0, brake: 1 };
+        enemy.step(dt, enemyInput, elapsed, enemyMud);
       }
-      race.update(dt);
+      stepPhysics(world, vehicles.map((vehicle) => vehicle.physics), dt);
       hud.update(player, race);
-      sound.updateVehicle(player.getSpeed(), player.lastInput, dt);
+      sound.updateVehicle(player.getSpeed(), player.lastInput, dt, player.damage);
       qualityMonitor.update(lastFrameMs, dt);
       if (qualityMonitor.shouldDrop && view.tier === "high") {
         view.setTier("low");
@@ -164,7 +167,7 @@ async function startGame(): Promise<void> {
   settingsMenu.onPause = (): void => loop.pause();
   settingsMenu.openButton = SETTINGS_BUTTON;
   settingsMenu.bind();
-  RESTART_BUTTON?.addEventListener("click", () => {
+  const onRestart = (): void => {
     overlays.hideResults();
     race.restart();
     vehicles.forEach((vehicle, index) => {
@@ -173,7 +176,10 @@ async function startGame(): Promise<void> {
     });
     elapsed = 0;
     wasFinished = false;
-  });
+    lastCountdownLabel = "";
+  };
+  RESTART_BUTTON?.addEventListener("click", onRestart);
+  window.addEventListener("armedrally:restart", onRestart);
 
   runtime = {
     restart: () => {
@@ -191,6 +197,9 @@ async function startGame(): Promise<void> {
       controls.dispose();
       sound.dispose();
       settingsMenu.dispose();
+      RESTART_BUTTON?.removeEventListener("click", onRestart);
+      window.removeEventListener("armedrally:restart", onRestart);
+      overlays.dispose();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
       view.renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
@@ -216,12 +225,6 @@ if (!checkWebGL2()) {
       const message = error instanceof Error ? error.message : "Unknown startup error";
       showFatal(`Unable to start: ${message}`);
     });
-  });
-  const settingsButton = SETTINGS_BUTTON;
-  settingsButton?.addEventListener("click", () => {
-    if (!runtime) return;
-    const panel = requireElement<HTMLElement>("settings");
-    panel.hidden = false;
   });
   if (ROTATE_NOTICE && window.matchMedia("(orientation: landscape)").matches) {
     ROTATE_NOTICE.hidden = true;
