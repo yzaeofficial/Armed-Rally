@@ -309,3 +309,7 @@ Generated dependency artifact: `package-lock.json` (commit `1100176e2dd5a2dc5c8a
 
 ## Recent updates
 - `src/render/Lighting.ts`: capture the active CSM in a narrowed local reference for strict TypeScript and omit the runtime `fade` option because the installed CSM type declaration does not expose it.
+
+
+## Recent updates
+- `src/types/n8ao.d.ts`: declare the `isPass` type marker required by Three.js `EffectComposer.addPass`.
