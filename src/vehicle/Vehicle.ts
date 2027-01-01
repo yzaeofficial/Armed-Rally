@@ -184,7 +184,11 @@ export class Vehicle {
     resetParts(this.parts);
     this.partStatus = updateParts(this.parts, 0, 0);
     this.smoothedSteer = 0;
-    this.physics.controller.resetSuspension();
+    for (let index = 0; index < 4; index += 1) {
+      this.physics.controller.setWheelSteering(index, 0);
+      this.physics.controller.setWheelEngineForce(index, 0);
+      this.physics.controller.setWheelBrake(index, 0);
+    }
     this.syncFromPhysics();
     this.previousPosition.copy(this.currentPosition);
     this.previousRotation.copy(this.currentRotation);
