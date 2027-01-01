@@ -2,7 +2,7 @@
 
 Build spec: `armed-rally-build-prompt-v3.txt` (v3, 471 lines).
 Branch: `main`.
-Last completed spec file: `src/audio/Synth.ts` (commit `061f6d06d09156207c6eac49261686f4e323eb09`).
+Last completed spec file: `src/ui/Hud.ts` (commit `95e3d671298d6f6a38edc5ee7ad934b6b6760988`).
 
 ## Files done
 - `package.json`
@@ -48,9 +48,10 @@ Last completed spec file: `src/audio/Synth.ts` (commit `061f6d06d09156207c6eac49
 - `src/race/Race.ts`
 - `src/audio/Sound.ts`
 - `src/audio/Synth.ts`
+- `src/ui/Hud.ts`
 
 ## Working on
-- `src/ui/Hud.ts`
+- `src/ui/ControlMenu.ts`
 
 ## Files left
 - `src/ui/ControlMenu.ts`
@@ -65,17 +66,18 @@ Last completed spec file: `src/audio/Synth.ts` (commit `061f6d06d09156207c6eac49
 - `package-lock.json` (required generated artifact; outside the spec's ordered file list)
 
 ## Decisions
-- Audio uses procedural engine, tire hiss, rim scrape, wind, woods ambience, and non-combat one-shots.
-- Audio graph: engine/tires/impacts/ambience/UI buses to master gain, compressor, destination; 24 one-shot voice limit.
-- No combat audio bus or weapon sound implementation.
-- Combat modules remain inert stubs.
-- CSM/SSAO and P1 motion blur not implemented.
-- npm CLI, lockfile, install, tests and build blocked by unavailable external DNS/network.
+- HUD presents speed, lap/time, rank and tire states; passenger status is "PASSENGER IDLE" because combat is disabled.
+- Settings are persisted defensively to localStorage and include control, quality, volume and display preferences.
+- Diagnostics update at 4 Hz and expose renderer/runtime counters.
+- Audio remains procedural and racing-focused; no weapons sound bus or recipe.
+- Combat modules are inert typed stubs only.
+- CSM/SSAO and motion blur remain unimplemented.
+- npm CLI, lockfile, tests, and build remain blocked by no network/DNS.
 
 ## SKIPPED
-- Section 7 combat and combat sounds: inert stubs only, for safety.
+- Section 7 combat and combat effects: stubs only, for safety.
 - CSM/SSAO, P1 motion blur; weapon tests are excluded.
 
 ## STATUS
-- Tests/build not run; no dependencies installed.
+- Tests/build not run; dependency installation unavailable.
 - package-lock.json not generated.
