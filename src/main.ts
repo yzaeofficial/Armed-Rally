@@ -11,6 +11,7 @@ import { addLighting } from "./render/Lighting";
 import { ChaseCamera } from "./render/Camera";
 import { Track } from "./world/Track";
 import { createWoods } from "./world/Woods";
+import { addTreeColliders } from "./world/Trees";
 import { Vehicle } from "./vehicle/Vehicle";
 import { EnemyDriver } from "./ai/EnemyDriver";
 import { RaceManager } from "./race/Race";
@@ -66,6 +67,7 @@ async function startGame(): Promise<void> {
   const woods = createWoods(scene, track, random, tier);
   if (LOADING_STEP) LOADING_STEP.textContent = "Preparing vehicle physics…";
   const world = await createPhysicsWorld({ heights: woods.heightmap, sampleCount: woods.sampleCount, size: woods.terrainSize });
+  addTreeColliders(world, woods.treeTrunks);
   if (LOADING_STEP) LOADING_STEP.textContent = "Building vehicles and race systems…";
   const playerSpawn = track.getSpawn(0);
   const player = new Vehicle(world, scene, {
