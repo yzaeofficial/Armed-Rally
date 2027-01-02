@@ -378,3 +378,14 @@ Status meanings: DONE = verified by CI or source inspection; PARTIAL = some impl
 - `vercel.json` sets `git.deploymentEnabled: false`. Git pushes no longer automatically trigger Vercel deployments. Future deployments must be explicitly started through Vercel (manual/API/CLI); no deployment automation was added.
 - Deployment protection: Vercel SSO protection disabled so the public game URL can be opened without team login. No password protection is enabled.
 - This is the one deployment explicitly authorized in the 2027-01-02 user request. No later deployments are authorized.
+
+
+## Startup failure fix (2027-01-02)
+- Root cause: Woods generates a 131×131 grid of height samples, but the Rapier heightfield constructor was incorrectly given 131×131 subdivisions. Rapier's heightfield dimensions describe cells, so this vertex grid must be passed as 130×130 cells with the existing 131×131 column-major sample buffer. The mismatch was the concrete candidate for the WebAssembly `unreachable` trap during heightfield construction.
+- Initialization audit: `RAPIER.init()` was already awaited inside `createPhysicsWorld()` before `new RAPIER.World()`; no Rapier world, body, or collider was created before that await. Initialization is now shared through one promise and explicitly awaited at the beginning of game startup, before creating the scene and terrain.
+- `src/physics/Physics.ts`: convert sample-point count to cell count, validate exact sample-buffer dimensions, finite terrain values and positive finite terrain scale; reject invalid vehicle spawn transforms before rigid-body creation.
+- `src/main.ts` and `index.html`: display startup error name, message and first eight stack lines, log the same details to the console, and provide a Copy details button with a clipboard fallback.
+- `src/tests/physics.test.ts`: add tests for the 131×131-to-130×130 conversion and invalid terrain buffers/values.
+- Code commit: `8d161d969a63874b87c8375072094f198570ffb7`.
+- Verification status at this commit: pending `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`.
+- Deployment: NOT PERFORMED. Keep Vercel Git deployments disabled; a future deployment still requires explicit user authorization.
