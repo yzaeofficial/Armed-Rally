@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validateTerrainHeightfield } from "../physics/Physics";
+import { validateTreeTrunks } from "../world/Trees";
 
 describe("Rapier terrain heightfield validation", () => {
   it("converts 131 by 131 vertex samples into 130 by 130 cells", () => {
@@ -29,6 +30,24 @@ describe("Rapier terrain heightfield validation", () => {
       sampleCount: 2,
       size: 260
     })).toThrow(/sample 2 is not finite/);
+  });
+
+  it("rejects non-finite or non-positive tree collider values before Rapier construction", () => {
+    expect(() => validateTreeTrunks([{
+      x: 0,
+      y: Number.NaN,
+      z: 0,
+      radius: 0.4,
+      height: 3.5
+    }])).toThrow(/Invalid tree collider data/);
+
+    expect(() => validateTreeTrunks([{
+      x: 0,
+      y: 0,
+      z: 0,
+      radius: 0,
+      height: 3.5
+    }])).toThrow(/Invalid tree collider data/);
   });
 
   it("rejects invalid terrain dimensions and scale", () => {

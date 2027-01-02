@@ -70,8 +70,8 @@ function formatStartupError(error: unknown): string {
     message = error;
   }
 
-  const stackLines = stack ? stack.split("\\n").slice(0, 8).join("\\n") : "(stack unavailable)";
-  return `${name}: ${message}\\n\\nStack (first 8 lines):\\n${stackLines}`;
+  const stackLines = stack ? stack.split("\n").slice(0, 8).join("\n") : "(stack unavailable)";
+  return `${name}: ${message}\n\nStack (first 8 lines):\n${stackLines}`;
 }
 
 function showStartupError(error: unknown): void {

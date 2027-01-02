@@ -77,7 +77,18 @@ export function createTreeInstances(
   return trunks;
 }
 
+export function validateTreeTrunks(trunks: readonly TreeTrunk[]): void {
+  for (let index = 0; index < trunks.length; index += 1) {
+    const trunk = trunks[index]!;
+    if (![trunk.x, trunk.y, trunk.z, trunk.radius, trunk.height].every(Number.isFinite) ||
+        trunk.radius <= 0 || trunk.height <= 0) {
+      throw new RangeError(`Invalid tree collider data at index ${index}: ${JSON.stringify(trunk)}`);
+    }
+  }
+}
+
 export function addTreeColliders(world: RAPIER.World, trunks: readonly TreeTrunk[]): RAPIER.RigidBody {
+  validateTreeTrunks(trunks);
   const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
   for (const trunk of trunks) {
     const collider = RAPIER.ColliderDesc.cylinder(trunk.height / 2, trunk.radius)
