@@ -389,3 +389,11 @@ Status meanings: DONE = verified by CI or source inspection; PARTIAL = some impl
 - Code commit: `8d161d969a63874b87c8375072094f198570ffb7`.
 - Verification status at this commit: pending `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`.
 - Deployment: NOT PERFORMED. Keep Vercel Git deployments disabled; a future deployment still requires explicit user authorization.
+
+
+## Startup diagnostics hardening (2027-01-02)
+- `src/main.ts`: corrected diagnostic formatting to use actual newline characters; the error panel now shows the exception name, message and first eight stack lines. Startup exceptions and unhandled rejections are logged with the same details shown on screen.
+- `src/world/Trees.ts`: validate every generated tree collider's coordinates, radius and height before creating the fixed body or any cylinder collider.
+- `src/tests/physics.test.ts`: also covers invalid tree collider values.
+- Follow-up code commit: `bd16e115c89984db610609f255e3f6c76606331f`.
+- Verification status: GitHub Actions run `53240908819` is running the install, type-check, test and build steps; results will be recorded below after completion.
