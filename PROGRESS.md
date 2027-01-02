@@ -387,7 +387,7 @@ Status meanings: DONE = verified by CI or source inspection; PARTIAL = some impl
 - `src/main.ts` and `index.html`: display startup error name, message and first eight stack lines, log the same details to the console, and provide a Copy details button with a clipboard fallback.
 - `src/tests/physics.test.ts`: add tests for the 131×131-to-130×130 conversion and invalid terrain buffers/values.
 - Code commit: `8d161d969a63874b87c8375072094f198570ffb7`.
-- Verification status at this commit: pending `npm ci`, `npm run typecheck`, `npm test`, and `npm run build`.
+- Verification for the completed fix is recorded below; all four required commands passed in GitHub Actions run `53240908819`.
 - Deployment: NOT PERFORMED. Keep Vercel Git deployments disabled; a future deployment still requires explicit user authorization.
 
 
@@ -396,4 +396,15 @@ Status meanings: DONE = verified by CI or source inspection; PARTIAL = some impl
 - `src/world/Trees.ts`: validate every generated tree collider's coordinates, radius and height before creating the fixed body or any cylinder collider.
 - `src/tests/physics.test.ts`: also covers invalid tree collider values.
 - Follow-up code commit: `bd16e115c89984db610609f255e3f6c76606331f`.
-- Verification status: GitHub Actions run `53240908819` is running the install, type-check, test and build steps; results will be recorded below after completion.
+- Verification status: GitHub Actions run `53240908819` completed successfully. `npm ci`, `npm run typecheck`, `npm test`, and `npm run build` all passed.
+
+
+## Startup fix verification (2027-01-02)
+- GitHub Actions run [`53240908819`](https://github.com/yzaeofficial/Armed-Rally/actions/runs/53240908819), on code commit `bd16e115c89984db610609f255e3f6c76606331f`: SUCCESS.
+- `npm ci`: PASS.
+- `npm run typecheck`: PASS.
+- `npm test`: PASS, including the new heightfield and collider validation tests.
+- `npm run build`: PASS.
+- The CI runner performed these commands; local shell access could not clone GitHub because outbound DNS was unavailable.
+- Android Chrome retest: NOT YET VERIFIED on physical hardware. The deployment was not updated.
+- Main remains at commit `59eb2b5b828f1c7040b92e1a3b03caf5767cb900` before this verification-record commit.
