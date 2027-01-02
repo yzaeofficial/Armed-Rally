@@ -4,7 +4,7 @@ import { InputManager } from "./core/Input";
 import { resolveQualityTier, QualityMonitor } from "./core/Quality";
 import { FixedStepLoop } from "./core/Loop";
 import { SeededRandom } from "./core/Random";
-import { createPhysicsWorld, stepPhysics } from "./physics/Physics";
+import { createPhysicsWorld, initializePhysics, stepPhysics } from "./physics/Physics";
 import { createRenderer } from "./render/Renderer";
 import { addGoldenHourSky } from "./render/Sky";
 import { addLighting } from "./render/Lighting";
@@ -32,7 +32,11 @@ const RESET_BUTTON = document.getElementById("reset-button");
 const SETTINGS_BUTTON = document.getElementById("settings-button");
 const RESTART_BUTTON = document.getElementById("restart-button");
 const ROTATE_NOTICE = document.getElementById("rotate");
+const STARTUP_ERROR = document.getElementById("startup-error");
+const STARTUP_ERROR_DETAILS = document.getElementById("startup-error-details");
+const COPY_STARTUP_ERROR_BUTTON = document.getElementById("copy-startup-error");
 const STORAGE = loadSettings();
+let lastStartupErrorDetails = "";
 let runtime: GameRuntime | null = null;
 
 interface GameRuntime {
@@ -48,6 +52,68 @@ function showFatal(message: string): void {
   }
 }
 
+function formatStartupError(error: unknown): string {
+  let name = "UnknownError";
+  let message = "An unknown startup error occurred.";
+  let stack = "";
+
+  if (error instanceof Error) {
+    name = error.name || name;
+    message = error.message || message;
+    stack = error.stack || "";
+  } else if (typeof error === "object" && error !== null) {
+    const candidate = error as { name?: unknown; message?: unknown; stack?: unknown };
+    if (typeof candidate.name === "string" && candidate.name) name = candidate.name;
+    if (typeof candidate.message === "string" && candidate.message) message = candidate.message;
+    if (typeof candidate.stack === "string") stack = candidate.stack;
+  } else if (typeof error === "string") {
+    message = error;
+  }
+
+  const stackLines = stack ? stack.split("\\n").slice(0, 8).join("\\n") : "(stack unavailable)";
+  return `${name}: ${message}\\n\\nStack (first 8 lines):\\n${stackLines}`;
+}
+
+function showStartupError(error: unknown): void {
+  lastStartupErrorDetails = formatStartupError(error);
+  console.error(lastStartupErrorDetails);
+  if (STARTUP_ERROR_DETAILS) STARTUP_ERROR_DETAILS.textContent = lastStartupErrorDetails;
+  if (STARTUP_ERROR) STARTUP_ERROR.hidden = false;
+  if (LOADING) LOADING.hidden = true;
+  if (START_BUTTON instanceof HTMLButtonElement) START_BUTTON.disabled = false;
+}
+
+async function copyStartupErrorDetails(): Promise<void> {
+  if (!lastStartupErrorDetails) return;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(lastStartupErrorDetails);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = lastStartupErrorDetails;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    if (!copied) {
+      console.error("Unable to copy startup details using the clipboard fallback.");
+      return;
+    }
+  }
+  if (COPY_STARTUP_ERROR_BUTTON) {
+    COPY_STARTUP_ERROR_BUTTON.textContent = "Copied";
+    window.setTimeout(() => {
+      if (COPY_STARTUP_ERROR_BUTTON) COPY_STARTUP_ERROR_BUTTON.textContent = "Copy details";
+    }, 1600);
+  }
+}
+
 async function startGame(): Promise<void> {
   if (!APP) throw new Error("Missing #app root");
   runtime?.dispose();
@@ -55,7 +121,10 @@ async function startGame(): Promise<void> {
   void sound.unlock();
   WELCOME?.setAttribute("hidden", "");
   RESULTS?.setAttribute("hidden", "");
+  if (STARTUP_ERROR) STARTUP_ERROR.hidden = true;
   if (LOADING) LOADING.hidden = false;
+  if (LOADING_STEP) LOADING_STEP.textContent = "Initializing physics engine…";
+  await initializePhysics();
   if (LOADING_STEP) LOADING_STEP.textContent = "Generating the Woods…";
   const tier = resolveQualityTier(STORAGE.settings.qualityTier);
   const view = createRenderer(APP, tier);
@@ -351,16 +420,19 @@ if (!checkWebGL2()) {
   START_BUTTON?.addEventListener("click", () => {
     if (START_BUTTON instanceof HTMLButtonElement) START_BUTTON.disabled = true;
     void startGame().catch((error: unknown) => {
-      const message = error instanceof Error ? error.message : "Unknown startup error";
-      if (LOADING) LOADING.hidden = true;
-      if (START_BUTTON instanceof HTMLButtonElement) START_BUTTON.disabled = false;
-      showFatal(`Unable to start: ${message}`);
+      showStartupError(error);
     });
   });
   if (ROTATE_NOTICE && window.matchMedia("(orientation: landscape)").matches) {
     ROTATE_NOTICE.hidden = true;
   }
+  COPY_STARTUP_ERROR_BUTTON?.addEventListener("click", () => {
+    void copyStartupErrorDetails();
+  });
   window.addEventListener("error", (event) => {
-    showFatal(event.message || "A runtime error occurred.");
-  }, { once: true });
+    showStartupError(event.error ?? new Error(event.message || "A runtime error occurred."));
+  });
+  window.addEventListener("unhandledrejection", (event) => {
+    showStartupError(event.reason);
+  });
 }

@@ -36,6 +36,9 @@
       .card h1 { margin: 0 0 8px; letter-spacing: .08em; } .card p { line-height: 1.5; }
       .action { min-height: 46px; padding: 10px 18px; border: 0; border-radius: 8px; background: #d38a45; color: #17120c; font-weight: 800; font-size: 15px; }
       .notice { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); background: #161a17e8; border: 1px solid #ffffff55; padding: 10px 15px; border-radius: 9px; text-align: center; max-width: 90vw; }
+      .startup-error { z-index: 30; overflow-y: auto; }
+      .startup-error .card { max-height: 92vh; overflow-y: auto; text-align: left; }
+      .startup-error pre { max-height: 42vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; background: #0b0e0b; border: 1px solid #ffffff30; border-radius: 8px; padding: 12px; font: 12px/1.45 ui-monospace, monospace; }
       #debug { position: absolute; left: 10px; bottom: 10px; background: #080b08d9; color: #dce7d1; font: 11px/1.35 ui-monospace, monospace; padding: 8px; max-width: 48vw; white-space: pre; pointer-events: none; }
       #rotate { background: #111; z-index: 20; }
       @media (orientation: portrait) { #rotate { display: grid; } }
@@ -58,6 +61,14 @@
       <div id="debug" hidden></div>
       <div id="notice" class="notice" hidden></div>
       <section id="loading" class="overlay" hidden><div class="card"><h1>PREPARING WOODS</h1><p id="loading-step">Building track and terrain…</p></div></section>
+      <section id="startup-error" class="overlay startup-error" hidden>
+        <div class="card">
+          <h1>UNABLE TO START</h1>
+          <p>Startup failed. Copy these details and send them with your device and browser information.</p>
+          <pre id="startup-error-details"></pre>
+          <button id="copy-startup-error" class="action" type="button">Copy details</button>
+        </div>
+      </section>
       <section id="welcome" class="overlay"><div class="card"><h1>ARMED RALLY</h1><p>Three laps through the Woods. Keep the car on the road, manage damaged tires, and beat the clock.</p><p>Landscape orientation required. Sound starts after your first tap.</p><button id="start-button" class="action">START RACE</button></div></section>
       <section id="settings" class="overlay" hidden><div class="card"><h1>SETTINGS</h1><p>Control mode and display options</p><div id="settings-content"></div><p><button id="close-settings" class="action">RESUME</button></p></div></section>
       <section id="results" class="overlay" hidden><div class="card"><h1>FINISH</h1><div id="results-content"></div><button id="restart-button" class="action">RESTART</button></div></section>

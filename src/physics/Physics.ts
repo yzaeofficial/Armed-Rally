@@ -16,17 +16,58 @@ export interface TerrainHeightfield {
 const GRAVITY = { x: 0, y: -9.81, z: 0 };
 const GROUND_HALF_EXTENTS = { x: 130, y: 0.2, z: 130 };
 
+let rapierInitialization: Promise<void> | null = null;
+
+/** Initialize the WASM runtime once, before creating any Rapier object. */
+export function initializePhysics(): Promise<void> {
+  rapierInitialization ??= RAPIER.init();
+  return rapierInitialization;
+}
+
+/**
+ * Rapier's heightfield dimensions describe cells, while the supplied buffer
+ * contains the vertex samples at each cell corner. A grid of N×N samples is
+ * therefore (N-1)×(N-1) cells.
+ */
+export function validateTerrainHeightfield(terrain: TerrainHeightfield): { rows: number; columns: number } {
+  if (!Number.isInteger(terrain.sampleCount) || terrain.sampleCount < 2) {
+    throw new RangeError(`Invalid terrain sampleCount: ${terrain.sampleCount}`);
+  }
+  if (!Number.isFinite(terrain.size) || terrain.size <= 0) {
+    throw new RangeError(`Invalid terrain size: ${terrain.size}`);
+  }
+  const expectedSamples = terrain.sampleCount * terrain.sampleCount;
+  if (terrain.heights.length !== expectedSamples) {
+    throw new RangeError(
+      `Invalid terrain height buffer: expected ${expectedSamples} samples for ${terrain.sampleCount}×${terrain.sampleCount}, got ${terrain.heights.length}`
+    );
+  }
+  for (let index = 0; index < terrain.heights.length; index += 1) {
+    if (!Number.isFinite(terrain.heights[index])) {
+      throw new RangeError(`Terrain height sample ${index} is not finite: ${terrain.heights[index]}`);
+    }
+  }
+  return { rows: terrain.sampleCount - 1, columns: terrain.sampleCount - 1 };
+}
+
+function assertFinitePhysicsInputs(position: { x: number; y: number; z: number }, yaw: number): void {
+  if (![position.x, position.y, position.z, yaw].every(Number.isFinite)) {
+    throw new RangeError(`Invalid vehicle physics transform: position=(${position.x}, ${position.y}, ${position.z}), yaw=${yaw}`);
+  }
+}
+
 export async function createPhysicsWorld(terrain?: TerrainHeightfield): Promise<RAPIER.World> {
-  await RAPIER.init();
+  await initializePhysics();
+  const terrainDimensions = terrain ? validateTerrainHeightfield(terrain) : null;
   const world = new RAPIER.World(GRAVITY);
   world.timestep = VEHICLE_TUNING.fixedStep;
   world.integrationParameters.numSolverIterations = 8;
 
   const groundBody = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
-  if (terrain && terrain.heights.length === terrain.sampleCount * terrain.sampleCount) {
+  if (terrain && terrainDimensions) {
     const heightfield = RAPIER.ColliderDesc.heightfield(
-      terrain.sampleCount,
-      terrain.sampleCount,
+      terrainDimensions.rows,
+      terrainDimensions.columns,
       terrain.heights,
       { x: terrain.size, y: 1, z: terrain.size }
     );
@@ -49,6 +90,7 @@ export function createVehiclePhysics(
   position: { x: number; y: number; z: number },
   yaw: number
 ): VehiclePhysics {
+  assertFinitePhysicsInputs(position, yaw);
   const half = VEHICLE_TUNING.chassisHalfExtents;
   const body = world.createRigidBody(
     RAPIER.RigidBodyDesc.dynamic()
